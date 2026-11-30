@@ -10,7 +10,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from src.domain import estados as E
-from src.domain.catalogos import GARANTIA_DIAS, PRIORIDADES, TIPOS_SERVICIO
+from src.domain.catalogos import CANALES, GARANTIA_DIAS, PRIORIDADES, TIPOS_SERVICIO
 from src.domain.codigos import codigo_orden, normalizar_codigo
 from src.domain.errores import ReglaError, ValidacionError
 from src.domain.validaciones import Campo, validar, validar_cliente
@@ -97,7 +97,7 @@ def registrar_solicitud(
         tipo_servicio=v["tipo_servicio"],
         prioridad=v["prioridad"],
         falla=v["falla"],
-        canal=canal if canal in ("Web", "Taller") else "Web",
+        canal=canal if canal in CANALES else "Web",
         accesorios=(datos.get("accesorios") or "")[:200],
         diagnostico_chatbot=(datos.get("diagnostico_chatbot") or "")[:200],
         acepta_reacondicionado=bool(datos.get("acepta_reacondicionado")),
