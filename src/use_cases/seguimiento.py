@@ -10,11 +10,16 @@ from src.infrastructure.models import Servicio
 from .servicios import obtener_por_codigo
 
 
+def _solo_digitos(texto: str | None) -> str:
+    """Deja solo los números: '+51 984 123 456' -> '51984123456'."""
+    return "".join(ch for ch in (texto or "") if ch.isdigit())
+
+
 def seguimiento_publico(s: Session, codigo: str, telefono: str) -> Servicio:
     """Consulta sin cuenta: código de orden + últimos 4 dígitos del teléfono del cliente."""
     sv = obtener_por_codigo(s, codigo)
-    digitos = "".join(ch for ch in (telefono or "") if ch.isdigit())
-    if sv is None or len(digitos) < 4 or not "".join(ch for ch in sv.cliente.telefono if ch.isdigit()).endswith(digitos[-4:]):
+    digitos = _solo_digitos(telefono)
+    if sv is None or len(digitos) < 4 or not _solo_digitos(sv.cliente.telefono).endswith(digitos[-4:]):
         raise ReglaError("No encontramos una orden con ese código y teléfono. Revisa tu ticket.")
     return sv
 
