@@ -1,0 +1,31 @@
+[project]
+name = "acdc-service-manager"
+version = "1.0.0"
+description = "Sistema de gestión de servicio técnico para ACDC Electronics (Cusco) — web (Flask) y escritorio (CustomTkinter)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+bdd_features_base_dir = "tests/acceptance/"
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["src/domain", "src/use_cases", "src/infrastructure"]
+omit = ["src/presentation/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 180
+target-version = "py311"
+extend-exclude = ["data", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]

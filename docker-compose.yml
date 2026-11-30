@@ -1,4 +1,24 @@
 services:
+  web:
+    build: .
+    container_name: acdc-web
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/acdc.db
+      ACDC_SECRET: cambia-esta-clave-en-produccion
+      # Opcional: correo real
+      # SMTP_HOST: smtp.gmail.com
+      # SMTP_USER: taller@acdc.pe
+      # SMTP_PASS: clave-de-aplicacion
+    volumes:
+      - acdc_datos:/app/data   # la base persiste aunque se haga docker compose down
+    restart: unless-stopped
+
   pruebas:
     build: .
     profiles: ["pruebas"]
+    command: sh -c "pip install -q -r requirements-dev.txt && pytest --cov --cov-fail-under=70"
+
+volumes:
+  acdc_datos:
