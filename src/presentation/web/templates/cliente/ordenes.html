@@ -1,0 +1,8 @@
+{% extends "app.html" %}{% from "_macros.html" import estado, vacio with context %}
+{% block titulo %}Mis reparaciones{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Mis reparaciones</h1></div>
+<form class="fila-btn" method="get"><label class="oculto" for="f-est">Filtrar por estado</label><select id="f-est" name="estado" onchange="this.form.submit()" style="width:auto"><option value="">Todos los estados</option>{% for e in E.TODOS %}<option {% if est == e %}selected{% endif %}>{{ e }}</option>{% endfor %}</select></form></div>
+<section class="panel">{% if lista %}<div class="tabla-env"><table><tr><th>Código</th><th>Fecha</th><th>Equipo</th><th>Estado</th><th>Técnico</th><th>Total</th><th>Saldo</th></tr>
+{% for x in lista %}<tr data-href="{{ url_for('cliente.orden', sid=x.id) }}"><td><a class="codigo" href="{{ url_for('cliente.orden', sid=x.id) }}">{{ x.codigo }}</a></td><td>{{ x.fecha_solicitud|dia }}</td><td>{{ x.equipo.descripcion }}</td><td>{{ estado(x.estado) }}</td><td>{{ x.tecnico.nombre_completo if x.tecnico else 'Por asignar' }}</td><td class="num">{{ x.total|soles if x.total else '—' }}</td><td class="num">{{ x.saldo|soles if x.total else '—' }}</td></tr>{% endfor %}</table></div>
+{% else %}{{ vacio('Sin resultados', 'No hay órdenes con ese filtro.', url_for('cliente.solicitar'), 'Registrar un equipo') }}{% endif %}</section>
+{% endblock %}

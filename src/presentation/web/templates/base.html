@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}ACDC Electronics{% endblock %} · Servicio técnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='acdc.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4 14h6l-1 8 9-12h-6z' fill='%23F2A900'/></svg>">
+</head>
+<body>
+{% block cuerpo %}{% endblock %}
+{% with mensajes = get_flashed_messages(with_categories=true) %}{% for cat, m in mensajes %}<span data-toast="{{ m }}" data-tipo="{{ cat }}" hidden></span>{% endfor %}{% endwith %}
+<dialog id="confirmar"><div class="cuerpo"><h3>¿Confirmas esta acción?</h3><p id="confirmar-texto"></p></div>
+<div class="acciones"><button class="btn sec" id="confirmar-no" type="button">Volver</button><button class="btn tinta" id="confirmar-si" type="button">Sí, continuar</button></div></dialog>
+<aside class="ayuda-panel" aria-label="Ayuda de esta pantalla"><div class="fila-btn"><h2 style="margin:0">Cómo usar esta pantalla</h2><button class="btn sec chico cerrar" style="margin-left:auto" type="button">Cerrar</button></div>
+<div style="margin-top:1rem">{% block ayuda %}<p>Usa el menú para moverte entre secciones. Cada botón dice exactamente lo que hace.</p>{% endblock %}</div>
+<p class="tenue" style="margin-top:2rem">¿Dudas? Escríbenos por WhatsApp al {{ EMPRESA.telefono }}.</p></aside>
+{% if not u or u.rol == "Cliente" %}<button class="btn tinta asistente-btn no-imprimir" type="button" aria-label="Abrir asistente de diagnóstico">⚡ Asistente</button>
+<section class="asistente" aria-label="Asistente de diagnóstico" data-url="{{ url_for('publico.asistente') }}" data-csrf="{{ csrf }}" data-solicitar="{{ url_for('cliente.solicitar') }}" data-seguimiento="{{ url_for('publico.seguimiento') }}">
+<header>Asistente ACDC<button type="button" aria-label="Cerrar asistente">×</button></header><div class="mensajes" aria-live="polite"></div><div class="opciones"></div>
+<form><label class="oculto" for="asis-txt">Escribe tu consulta</label><input id="asis-txt" placeholder="Ej.: mi laptop no enciende" autocomplete="off"><button class="btn chico">Enviar</button></form></section>{% endif %}
+<script src="{{ url_for('static', filename='acdc.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "app.html" %}{% from "_macros.html" import campo, csrf_input with context %}
+{% block titulo %}Mi perfil{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Mi perfil</h1><p class="tenue">{{ u.email }}</p></div></div>
+<div class="dos"><form class="panel" method="post" data-validar>{{ csrf_input() }}<h2>Mis datos</h2>
+<div class="rejilla">{{ campo('nombres', 'Nombres', err, val) }}{{ campo('apellidos', 'Apellidos', err, val) }}</div>
+{{ campo('telefono', 'Teléfono', err, val, 'tel') }}{% if u.rol == 'Cliente' %}{{ campo('direccion', 'Dirección', err, val) }}{% endif %}
+<button class="btn tinta">Guardar cambios</button></form>
+<form class="panel" method="post" data-validar>{{ csrf_input() }}<input type="hidden" name="accion" value="clave"><h2>Cambiar contraseña</h2>
+{{ campo('actual', 'Contraseña actual', err, {}, 'password') }}{{ campo('nueva', 'Contraseña nueva', err, {}, 'password', 'Mínimo 8 caracteres, con letras y números.', min=8) }}
+<button class="btn sec">Cambiar contraseña</button></form></div>
+{% endblock %}

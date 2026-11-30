@@ -1,0 +1,16 @@
+{% extends "app.html" %}{% from "_macros.html" import campo, csrf_input, vacio with context %}
+{% block titulo %}Mis citas{% endblock %}
+{% block ayuda %}<ol><li>Elige un día de lunes a sábado (hasta 60 días adelante).</li><li>Pulsa «Ver horas libres» para ver qué horarios quedan.</li><li>Puedes cancelar una cita confirmada si ya no podrás venir.</li></ol>{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Mis citas</h1><p class="tenue">Agenda una hora para dejar o recoger tu equipo y evita esperar.</p></div></div>
+<div class="dos"><section class="panel"><h2>Próximas y pasadas</h2>{% if lista %}<div class="tabla-env"><table><tr><th>Fecha</th><th>Hora</th><th>Motivo</th><th>Estado</th><th></th></tr>
+{% for c in lista %}<tr><td>{{ c.fecha|dia }}</td><td>{{ c.hora }}</td><td>{{ c.motivo }}</td><td>{{ c.estado }}</td><td>{% if c.estado == 'Confirmada' and c.fecha >= hoy %}<form method="post" data-confirmar="Se cancelará tu cita del {{ c.fecha|dia }} a las {{ c.hora }}." data-boton="Cancelar cita">{{ csrf_input() }}<input type="hidden" name="accion" value="cancelar"><input type="hidden" name="id" value="{{ c.id }}"><button class="btn peligro chico">Cancelar</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% else %}{{ vacio('Aún no tienes citas', 'Agenda una con el formulario.') }}{% endif %}</section>
+<section class="panel"><h2>Agendar cita</h2>
+<form method="get" class="fila-btn" style="align-items:end"><label class="campo" style="flex:1;margin:0"><span>Día</span><input type="date" name="fecha" value="{{ val.get('fecha','') }}" min="{{ min_fecha }}" max="{{ max_fecha }}" required></label><button class="btn sec">Ver horas libres</button></form>
+{% if libres is not none %}<form method="post" data-validar style="margin-top:1rem">{{ csrf_input() }}<input type="hidden" name="fecha" value="{{ val.get('fecha') }}">
+{% if libres %}<label class="campo{% if err.hora %} error{% endif %}"><span>Hora</span><select name="hora" required>{% for h in libres %}<option {% if val.get('hora') == h %}selected{% endif %}>{{ h }}</option>{% endfor %}</select>{% if err.hora %}<span class="msg-error" data-servidor="1">{{ err.hora }}</span>{% endif %}</label>
+{{ campo('motivo', 'Motivo', err, val, min=5, max=120, extra='placeholder="Dejar mi laptop para revisión"') }}
+{% if err.fecha %}<p class="msg-error">{{ err.fecha }}</p>{% endif %}
+<button class="btn tinta">Confirmar cita</button>{% else %}<p>No quedan horas libres ese día. Prueba con otra fecha.</p>{% endif %}</form>{% endif %}
+</section></div>
+{% endblock %}

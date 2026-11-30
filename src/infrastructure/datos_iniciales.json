@@ -1,0 +1,702 @@
+{
+ "usuarios": [
+  {
+   "id": 1,
+   "email": "b@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$ekakO38pDyg6Fwfq$91bb6e301a7d8ac7da694a398b5d1c0f772710ecd5602a5170170c2c56d27fe3",
+   "rol": "Cliente",
+   "nombres": "Ben",
+   "apellidos": "Gutiérrez",
+   "telefono": "934121347",
+   "creado_en": "2026-04-24 00:05:14"
+  },
+  {
+   "id": 2,
+   "email": "e@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$iaNiAwXfXfGM26l7$4ff2b33b5f7b24570b40ebf2700120236fdd8c90502fe515476908d4540b9c13",
+   "rol": "Admin",
+   "nombres": "Elioth",
+   "apellidos": "Gutiérrez",
+   "telefono": "992565733",
+   "creado_en": "2026-04-29 22:44:33"
+  },
+  {
+   "id": 3,
+   "email": "c@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$qI0mhkrzTD7hVx53$351ecc677703a24df6438378de0ab4ef7c2ad60baf6da9d78f480cf7eb2c034a",
+   "rol": "Tecnico",
+   "nombres": "Christhian",
+   "apellidos": "Pareja",
+   "telefono": "984829988",
+   "creado_en": "2026-04-29 22:47:26"
+  },
+  {
+   "id": 4,
+   "email": "cornejo@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$AFGRpwXZZ4JmnwoS$78c70f69b56e7875ff07542c69fae834e0ee97a1a98d931203685174060290e9",
+   "rol": "Cliente",
+   "nombres": "Ernesto",
+   "apellidos": "Cornejo",
+   "telefono": "951618551",
+   "creado_en": "2026-04-30 23:02:38"
+  },
+  {
+   "id": 5,
+   "email": "wasaberto@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$BJurYh8b3Ib3Oo3v$0e94d8cdf01bbf4d4db47874cf62cf7577f5b4a0333f04642a0e65d60e496350",
+   "rol": "Cliente",
+   "nombres": "Pepito",
+   "apellidos": "Mamani",
+   "telefono": "954856021",
+   "creado_en": "2026-04-30 23:03:37"
+  },
+  {
+   "id": 6,
+   "email": "f@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$qejBRwbONoOc6Zt3$eba8f595beb8b98f5bec808ee5df3df8365151310610c7627b8ed0485cfbe9cb",
+   "rol": "Cliente",
+   "nombres": "Fernando",
+   "apellidos": "Pérez",
+   "telefono": "987654321",
+   "creado_en": "2026-05-01 10:12:44"
+  },
+  {
+   "id": 7,
+   "email": "g@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$VooWmIJGcCCkiatW$28d313e886123db8f4d39c2497b76ff364bfe16dd0b5b69d3fa364b53057bbc0",
+   "rol": "Tecnico",
+   "nombres": "Gabriela",
+   "apellidos": "Santos",
+   "telefono": "934568721",
+   "creado_en": "2026-05-01 11:02:10"
+  },
+  {
+   "id": 8,
+   "email": "h@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$i4OvmECMtH59aCcH$3e57a494fada0c1709be49444525aa886ec25c26f797fcfb84ae82b3133707f9",
+   "rol": "Admin",
+   "nombres": "Héctor",
+   "apellidos": "Quispe",
+   "telefono": "912345667",
+   "creado_en": "2026-05-01 12:45:31"
+  },
+  {
+   "id": 9,
+   "email": "i@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$2uHpef93s4HiDoCy$1a60df91873b37038c53c098c6fbc32364260f9b89e7298e286c60a976896ac9",
+   "rol": "Cliente",
+   "nombres": "Iván",
+   "apellidos": "Torres",
+   "telefono": "945672314",
+   "creado_en": "2026-05-01 13:05:22"
+  },
+  {
+   "id": 10,
+   "email": "j@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$EWOtwAoRlE7Pr5VN$f36a9137869c85d3969fc7852ac446eae7d893355cc24ad3b8720bc62815361d",
+   "rol": "Tecnico",
+   "nombres": "Juan",
+   "apellidos": "Ramírez",
+   "telefono": "953214786",
+   "creado_en": "2026-05-01 14:33:10"
+  },
+  {
+   "id": 11,
+   "email": "k@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$PhiNMobfrsdmE3cv$bf33a4fd7302aa638626f8d7e6f3667195b123231d1bf727c0d4100fdda979bb",
+   "rol": "Cliente",
+   "nombres": "Karla",
+   "apellidos": "Suarez",
+   "telefono": "923156487",
+   "creado_en": "2026-05-01 15:26:48"
+  },
+  {
+   "id": 12,
+   "email": "l@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$4jySvNFaSdx4Prnx$b95b0dd580758fff6752eaa35a546f510462a29cd3935843eab2859f5680807a",
+   "rol": "Admin",
+   "nombres": "Laura",
+   "apellidos": "Gómez",
+   "telefono": "986532874",
+   "creado_en": "2026-05-01 16:10:17"
+  },
+  {
+   "id": 13,
+   "email": "m@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$OTkhNV3PozXs2tOI$60fd4015ed766ca78335498e647dd87f29546a51061febac5083c86429315898",
+   "rol": "Tecnico",
+   "nombres": "Marco",
+   "apellidos": "Vargas",
+   "telefono": "934879120",
+   "creado_en": "2026-05-01 17:55:02"
+  },
+  {
+   "id": 14,
+   "email": "n@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$Ef0YE1SSm4AhoAz4$07fe4ba7286e83129ddca9271c9bf6abc328be1bf08971d4c3b8011a2761cd6e",
+   "rol": "Cliente",
+   "nombres": "Nadia",
+   "apellidos": "Castro",
+   "telefono": "914578203",
+   "creado_en": "2026-05-01 18:31:40"
+  },
+  {
+   "id": 15,
+   "email": "o@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$X0MlGQxOrdLQFsX8$01c8b2550e2f7c2f4caeee75898a08bcc7061ce54e7669121acdf9fa822bb717",
+   "rol": "Cliente",
+   "nombres": "Oswaldo",
+   "apellidos": "Vilca",
+   "telefono": "983214567",
+   "creado_en": "2026-05-01 19:44:19"
+  },
+  {
+   "id": 16,
+   "email": "aescalante.barboza@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$oJhyerd4d5tRKTMA$81cc318ce9a0b7ba4b197160649bb23c8a4a596665239ffee174b3937ce9589a",
+   "rol": "Cliente",
+   "nombres": "Aldair",
+   "apellidos": "Escalante",
+   "telefono": "928231193",
+   "creado_en": "2026-09-29 22:41:15"
+  },
+  {
+   "id": 17,
+   "email": "75995963@continental.edu.pe",
+   "clave_hash": "pbkdf2:sha256:60000$8Tz5Jq2xZpEg1WMG$41fd6ec0c5b204b90f6b5264e205970ee8cd328176a708026ef0a36e77f19c29",
+   "rol": "Cliente",
+   "nombres": "Fernando",
+   "apellidos": "Morales Medina",
+   "telefono": "932611201",
+   "creado_en": "2026-10-01 11:19:51"
+  },
+  {
+   "id": 18,
+   "email": "aldairbarboza7@gmail.com",
+   "clave_hash": "pbkdf2:sha256:60000$7YLPnj620ixlvuF9$c726fdde302762ffc7e9607a21b36cbc741eff404806af2366ab10304075ca97",
+   "rol": "Cliente",
+   "nombres": "Aldair Noe",
+   "apellidos": "Escalante Barboza",
+   "telefono": "8867564656",
+   "creado_en": "2026-11-25 19:15:38"
+  },
+  {
+   "id": 19,
+   "email": "73074976@continental.edu.pe",
+   "clave_hash": "pbkdf2:sha256:60000$4MUBphUXf4DNXDjH$cca25476bf72f4a346698f9ccecda07fe19eebe03aed98447d967d8ccf5cdc51",
+   "rol": "Cliente",
+   "nombres": "Aldair Noe",
+   "apellidos": "Escalante Barboza",
+   "telefono": "928231193",
+   "creado_en": "2026-11-25 19:27:32"
+  }
+ ],
+ "clientes": [
+  {
+   "id": 1,
+   "usuario_id": 1,
+   "nombres": "Ben",
+   "apellidos": "Gutiérrez",
+   "telefono": "934121347",
+   "email": "b@gmail.com",
+   "direccion": "Av. Vista Alegre",
+   "creado_en": "2026-04-24 00:05:14"
+  },
+  {
+   "id": 2,
+   "usuario_id": 4,
+   "nombres": "Ernesto",
+   "apellidos": "Cornejo",
+   "telefono": "951618551",
+   "email": "cornejo@gmail.com",
+   "direccion": "Av. La Cultura",
+   "creado_en": "2026-04-30 23:02:38"
+  },
+  {
+   "id": 3,
+   "usuario_id": 5,
+   "nombres": "Pepito",
+   "apellidos": "Mamani",
+   "telefono": "954856021",
+   "email": "wasaberto@gmail.com",
+   "direccion": "Av. los pampañaupa 345",
+   "creado_en": "2026-04-30 23:03:37"
+  },
+  {
+   "id": 4,
+   "usuario_id": 6,
+   "nombres": "Fernando",
+   "apellidos": "Pérez",
+   "telefono": "987654321",
+   "email": "f@gmail.com",
+   "direccion": "Av. Argentina 450",
+   "creado_en": "2026-05-01 10:12:44"
+  },
+  {
+   "id": 5,
+   "usuario_id": 9,
+   "nombres": "Iván",
+   "apellidos": "Torres",
+   "telefono": "945672314",
+   "email": "i@gmail.com",
+   "direccion": "Av. Grau 120",
+   "creado_en": "2026-05-01 13:05:22"
+  },
+  {
+   "id": 6,
+   "usuario_id": 11,
+   "nombres": "Karla",
+   "apellidos": "Suarez",
+   "telefono": "923156487",
+   "email": "k@gmail.com",
+   "direccion": "Jr. San Martín 566",
+   "creado_en": "2026-05-01 15:26:48"
+  },
+  {
+   "id": 7,
+   "usuario_id": 14,
+   "nombres": "Nadia",
+   "apellidos": "Castro",
+   "telefono": "914578203",
+   "email": "n@gmail.com",
+   "direccion": "Jr. Cuzco 893",
+   "creado_en": "2026-05-01 18:31:40"
+  },
+  {
+   "id": 8,
+   "usuario_id": 15,
+   "nombres": "Oswaldo",
+   "apellidos": "Vilca",
+   "telefono": "983214567",
+   "email": "o@gmail.com",
+   "direccion": "Av. Primavera 901",
+   "creado_en": "2026-05-01 19:44:19"
+  },
+  {
+   "id": 9,
+   "usuario_id": 16,
+   "nombres": "Aldair",
+   "apellidos": "Escalante",
+   "telefono": "928231193",
+   "email": "aescalante.barboza@gmail.com",
+   "direccion": "Urbanizacion Los Rosales L8",
+   "creado_en": "2026-09-29 22:41:15"
+  },
+  {
+   "id": 10,
+   "usuario_id": 17,
+   "nombres": "Fernando",
+   "apellidos": "Morales Medina",
+   "telefono": "932611201",
+   "email": "75995963@continental.edu.pe",
+   "direccion": "Independencia",
+   "creado_en": "2026-10-01 11:19:51"
+  },
+  {
+   "id": 11,
+   "usuario_id": 18,
+   "nombres": "Aldair Noe",
+   "apellidos": "Escalante Barboza",
+   "telefono": "8867564656",
+   "email": "aldairbarboza7@gmail.com",
+   "direccion": "San Sebastian Cuscodsds",
+   "creado_en": "2026-11-25 19:15:38"
+  },
+  {
+   "id": 12,
+   "usuario_id": 19,
+   "nombres": "Aldair Noe",
+   "apellidos": "Escalante Barboza",
+   "telefono": "928231193",
+   "email": "73074976@continental.edu.pe",
+   "direccion": "Urbanización Los Rosales L-8 cusco Ciudad del Cuzco, Peru, 08001",
+   "creado_en": "2026-11-25 19:27:32"
+  }
+ ],
+ "equipos": [
+  {
+   "id": 1,
+   "cliente_id": 1,
+   "tipo": "Televisor",
+   "marca": "Samsung",
+   "modelo": "23T",
+   "creado_en": "2026-04-29 23:14:03"
+  },
+  {
+   "id": 2,
+   "cliente_id": 1,
+   "tipo": "Laptop",
+   "marca": "Lenovo",
+   "modelo": "LOQ",
+   "creado_en": "2026-04-30 00:06:54"
+  },
+  {
+   "id": 3,
+   "cliente_id": 2,
+   "tipo": "Televisor",
+   "marca": "Samsung",
+   "modelo": "ewfgWGR",
+   "creado_en": "2026-04-30 23:03:44"
+  },
+  {
+   "id": 4,
+   "cliente_id": 3,
+   "tipo": "Microondas",
+   "marca": "Samsung",
+   "modelo": "54",
+   "creado_en": "2026-04-30 23:05:46"
+  },
+  {
+   "id": 5,
+   "cliente_id": 1,
+   "tipo": "Televisor",
+   "marca": "Sony",
+   "modelo": "23",
+   "creado_en": "2026-05-01 20:01:48"
+  },
+  {
+   "id": 6,
+   "cliente_id": 7,
+   "tipo": "Laptop",
+   "marca": "Hp",
+   "modelo": "Pavilion 15",
+   "creado_en": "2026-05-01 20:10:14"
+  },
+  {
+   "id": 7,
+   "cliente_id": 4,
+   "tipo": "Televisor",
+   "marca": "Lg",
+   "modelo": "OLED55",
+   "creado_en": "2026-05-01 21:03:50"
+  },
+  {
+   "id": 8,
+   "cliente_id": 8,
+   "tipo": "Televisor",
+   "marca": "Tcl",
+   "modelo": "QLED55",
+   "creado_en": "2026-05-01 22:44:50"
+  },
+  {
+   "id": 9,
+   "cliente_id": 6,
+   "tipo": "Tablet",
+   "marca": "Samsung",
+   "modelo": "Tab S7",
+   "creado_en": "2026-05-01 22:55:19"
+  },
+  {
+   "id": 10,
+   "cliente_id": 7,
+   "tipo": "Laptop",
+   "marca": "Acer",
+   "modelo": "Nitro 5",
+   "creado_en": "2026-05-01 23:01:10"
+  },
+  {
+   "id": 11,
+   "cliente_id": 9,
+   "tipo": "Laptop",
+   "marca": "Lg",
+   "modelo": "54",
+   "creado_en": "2026-09-29 22:43:52"
+  },
+  {
+   "id": 12,
+   "cliente_id": 9,
+   "tipo": "Televisor",
+   "marca": "646464",
+   "modelo": "54",
+   "creado_en": "2026-11-25 22:23:22"
+  }
+ ],
+ "repuestos": [
+  {
+   "id": 1,
+   "codigo": "REP-001",
+   "nombre": "Leds para Smart Tv",
+   "descripcion": "leds de parte interna",
+   "categoria": "Televisores",
+   "stock": 3,
+   "stock_minimo": 5,
+   "precio": 20.0
+  },
+  {
+   "id": 2,
+   "codigo": "REP-002",
+   "nombre": "Placa Madre para Laptop HP",
+   "descripcion": "Repuesto original HP",
+   "categoria": "Laptops",
+   "stock": 4,
+   "stock_minimo": 2,
+   "precio": 180.0
+  },
+  {
+   "id": 3,
+   "codigo": "REP-003",
+   "nombre": "Batería para Laptop Lenovo",
+   "descripcion": "Batería de larga duración",
+   "categoria": "Laptops",
+   "stock": 11,
+   "stock_minimo": 4,
+   "precio": 95.0
+  },
+  {
+   "id": 4,
+   "codigo": "REP-004",
+   "nombre": "Fuente de poder TV LG",
+   "descripcion": "Compatibilidad modelos 2018–2023",
+   "categoria": "Fuentes",
+   "stock": 7,
+   "stock_minimo": 3,
+   "precio": 60.0
+  },
+  {
+   "id": 5,
+   "codigo": "REP-005",
+   "nombre": "Memoria RAM DDR4 8GB",
+   "descripcion": "2666 MHz genérica",
+   "categoria": "General",
+   "stock": 20,
+   "stock_minimo": 10,
+   "precio": 30.0
+  },
+  {
+   "id": 6,
+   "codigo": "REP-006",
+   "nombre": "Disco SSD 240GB",
+   "descripcion": "Sólido SATA para laptops",
+   "categoria": "General",
+   "stock": 15,
+   "stock_minimo": 6,
+   "precio": 28.0
+  },
+  {
+   "id": 7,
+   "codigo": "REP-007",
+   "nombre": "Pantalla para Smartphone Samsung A20",
+   "descripcion": "Repuesto OLED",
+   "categoria": "Pantallas",
+   "stock": 8,
+   "stock_minimo": 3,
+   "precio": 120.0
+  },
+  {
+   "id": 8,
+   "codigo": "REP-008",
+   "nombre": "Cargador para Laptop Acer",
+   "descripcion": "45W original",
+   "categoria": "Cargadores",
+   "stock": 18,
+   "stock_minimo": 5,
+   "precio": 25.0
+  },
+  {
+   "id": 9,
+   "codigo": "REP-009",
+   "nombre": "Sensor de puerta de lavadora LG",
+   "descripcion": "Repuesto mecánico",
+   "categoria": "General",
+   "stock": 9,
+   "stock_minimo": 4,
+   "precio": 18.0
+  },
+  {
+   "id": 10,
+   "codigo": "REP-010",
+   "nombre": "Módulo WiFi Smart TV Sony",
+   "descripcion": "Placa interna de conexión",
+   "categoria": "General",
+   "stock": 6,
+   "stock_minimo": 2,
+   "precio": 45.0
+  }
+ ],
+ "reacondicionados": [
+  {
+   "id": 1,
+   "codigo": "EQ-001",
+   "nombre": "Laptop Lenovo Reacondicionada",
+   "categoria": "Laptop",
+   "marca": "Lenovo",
+   "modelo": "ThinkPad T480",
+   "descripcion": "Core i5, 8GB RAM, SSD 256GB, revisada y lista para estudio/oficina",
+   "estado_tecnico": "Operativo certificado",
+   "precio": 850.0,
+   "precio_referencial": 1800.0,
+   "stock": 2,
+   "garantia_dias": 90,
+   "publicado": true
+  },
+  {
+   "id": 2,
+   "codigo": "EQ-002",
+   "nombre": "Smart TV Samsung 43\"",
+   "categoria": "TV",
+   "marca": "Samsung",
+   "modelo": "43T5300",
+   "descripcion": "Pantalla y fuente revisadas, control incluido",
+   "estado_tecnico": "Operativo certificado",
+   "precio": 690.0,
+   "precio_referencial": 1350.0,
+   "stock": 1,
+   "garantia_dias": 60,
+   "publicado": true
+  }
+ ],
+ "solicitudes": [
+  {
+   "equipo_id": 2,
+   "nombre": "Aldair Noe Escalante Barboza",
+   "email": "73074976@continental.edu.pe",
+   "telefono": "928231193",
+   "mensaje": "Estoy interesado en Smart TV Samsung 43\".",
+   "estado": "Pendiente",
+   "fecha": "2026-11-25 19:27:53"
+  },
+  {
+   "equipo_id": 2,
+   "nombre": "sddsd",
+   "email": "sdsdsds",
+   "telefono": "928231193",
+   "mensaje": "dsds",
+   "estado": "Pendiente",
+   "fecha": "2026-11-25 20:44:04"
+  }
+ ],
+ "ordenes": [
+  {
+   "cliente_id": 1,
+   "equipo_id": 1,
+   "tipo_servicio": "Reparación",
+   "falla": "Pantalla parcialmente dañada en la cual tiene toques fantamas, donde el usuario sufre el malestar de tener una pantalla defectuosa, por ello, se realiza el cambio",
+   "prioridad": "Normal",
+   "objetivo": "Esperando aprobación",
+   "tecnico_id": 3,
+   "diagnostico": "Pantalla parcialmente dañada en la cual tiene toques fantamas, donde el usuario sufre el malestar de tener una pantalla defectuosa, por ello, se realiza el cambio",
+   "mano_obra": 50.0
+  },
+  {
+   "cliente_id": 1,
+   "equipo_id": 2,
+   "tipo_servicio": "Reparación",
+   "falla": "la bateria ya estaba descargada",
+   "prioridad": "Alta",
+   "objetivo": "Entregado",
+   "tecnico_id": 3,
+   "diagnostico": "Falla en botones táctiles del Smart TV",
+   "mano_obra": 70.0
+  },
+  {
+   "cliente_id": 2,
+   "equipo_id": 3,
+   "tipo_servicio": "Reparación",
+   "falla": "si :(",
+   "prioridad": "Alta",
+   "objetivo": "Entregado",
+   "tecnico_id": 3,
+   "diagnostico": "Reemplazo de tarjeta de red interna",
+   "mano_obra": 80.0
+  },
+  {
+   "cliente_id": 3,
+   "equipo_id": 4,
+   "tipo_servicio": "Reparación",
+   "falla": "Falta de mantenimiento",
+   "prioridad": "Alta",
+   "objetivo": "En diagnóstico",
+   "tecnico_id": 3,
+   "diagnostico": "",
+   "mano_obra": 0
+  },
+  {
+   "cliente_id": 1,
+   "equipo_id": 5,
+   "tipo_servicio": "Reparación",
+   "falla": "necesita de reemplazo de un componente",
+   "prioridad": "Normal",
+   "objetivo": "Listo para entrega",
+   "tecnico_id": 3,
+   "diagnostico": "necesita de reemplazo de un componente",
+   "mano_obra": 60.0
+  },
+  {
+   "cliente_id": 7,
+   "equipo_id": 6,
+   "tipo_servicio": "Reparación",
+   "falla": "Se apaga después de unos minutos",
+   "prioridad": "Alta",
+   "objetivo": "Esperando aprobación",
+   "tecnico_id": null,
+   "diagnostico": "",
+   "mano_obra": 0
+  },
+  {
+   "cliente_id": 4,
+   "equipo_id": 7,
+   "tipo_servicio": "Reparación",
+   "falla": "Bordes con sombra oscura",
+   "prioridad": "Normal",
+   "objetivo": "En diagnóstico",
+   "tecnico_id": null,
+   "diagnostico": "",
+   "mano_obra": 0
+  },
+  {
+   "cliente_id": 8,
+   "equipo_id": 8,
+   "tipo_servicio": "Reparación",
+   "falla": "Pantalla parpadea",
+   "prioridad": "Normal",
+   "objetivo": "Esperando aprobación",
+   "tecnico_id": null,
+   "diagnostico": "",
+   "mano_obra": 0
+  },
+  {
+   "cliente_id": 6,
+   "equipo_id": 9,
+   "tipo_servicio": "Reparación",
+   "falla": "No carga",
+   "prioridad": "Alta",
+   "objetivo": "Listo para entrega",
+   "tecnico_id": null,
+   "diagnostico": "",
+   "mano_obra": 0
+  },
+  {
+   "cliente_id": 7,
+   "equipo_id": 10,
+   "tipo_servicio": "Reparación",
+   "falla": "Golpes en carcasa",
+   "prioridad": "Alta",
+   "objetivo": "Entregado",
+   "tecnico_id": null,
+   "diagnostico": "",
+   "mano_obra": 0
+  },
+  {
+   "cliente_id": 9,
+   "equipo_id": 11,
+   "tipo_servicio": "Reparación",
+   "falla": "Placa madre dañada debido al uso excesivo de la laptop, esto debido al indebido uso de la batería, dañando parte de ella con la placa misma, por ello, es necesario dichos repuestos",
+   "prioridad": "Alta",
+   "objetivo": "Listo para entrega",
+   "tecnico_id": 3,
+   "diagnostico": "Placa madre dañada debido al uso excesivo de la laptop, esto debido al indebido uso de la batería, dañando parte de ella con la placa misma, por ello, es necesario dichos repuestos",
+   "mano_obra": 50.0
+  },
+  {
+   "cliente_id": 9,
+   "equipo_id": 12,
+   "tipo_servicio": "Reparación",
+   "falla": "fddfdfdf",
+   "prioridad": "Normal",
+   "objetivo": "Registrado",
+   "tecnico_id": null,
+   "diagnostico": "",
+   "mano_obra": 0
+  }
+ ]
+}

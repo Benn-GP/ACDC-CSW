@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import logo with context %}
+{% block cuerpo %}
+<header class="sup-publica"><div class="in">
+<a class="marca" href="{{ url_for('publico.portada') }}" style="padding:0">{{ logo(36) }}<span><b>ACDC</b><small>Electronics · Cusco</small></span></a>
+<nav aria-label="Principal"><a href="{{ url_for('publico.seguimiento') }}">Seguir mi orden</a><a href="{{ url_for('publico.catalogo') }}">Reacondicionados</a>
+{% if u %}<a class="btn chico" href="{{ url_for('cliente.panel') if u.rol == 'Cliente' else url_for('taller.inicio') }}">Ir a mi panel</a>
+{% else %}<a href="{{ url_for('publico.login') }}">Ingresar</a><a class="btn chico" href="{{ url_for('publico.registro') }}">Crear cuenta</a>{% endif %}</nav></div></header>
+<main>{% block main %}{% endblock %}</main>
+<footer class="pie-publico"><div class="envoltura rejilla"><div><b>{{ EMPRESA.nombre }}</b><br>{{ EMPRESA.direccion }}</div><div><b>Horario</b><br>{{ EMPRESA.horario }}</div>
+<div><b>WhatsApp</b><br><a style="color:#ffc94a" href="https://wa.me/{{ EMPRESA.whatsapp }}">{{ EMPRESA.telefono }}</a></div></div></footer>
+{% endblock %}

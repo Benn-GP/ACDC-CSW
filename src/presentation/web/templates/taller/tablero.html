@@ -1,0 +1,30 @@
+{% extends "app.html" %}{% from "_macros.html" import estado with context %}
+{% block titulo %}Tablero{% endblock %}
+{% block ayuda %}<ol><li>Los recuadros de color son atajos: pulsa uno para ver la lista filtrada.</li><li><b>Recepción en mostrador</b> abre una orden para un cliente que llega al taller, aunque no tenga cuenta.</li><li>Los pagos informados por Yape o Plin esperan tu confirmación en <b>Pagos por verificar</b>.</li><li>Exporta todas las órdenes a Excel desde <b>Reportes</b>.</li></ol>{% endblock %}
+{% block main %}
+<div class="cabecera"><div><h1>Tablero del taller</h1><p class="tenue">{{ hoy|dia }}, {{ EMPRESA.horario|lower }}</p></div><a class="btn" href="{{ url_for('taller.recepcion') }}">Nueva orden en mostrador</a></div>
+<div class="kpis">
+<a class="kpi" href="{{ url_for('taller.ordenes', activos=1) }}"><b>{{ k.activos }}</b><span>órdenes en el taller</span></a>
+<a class="kpi {{ 'falla' if k.sin_tecnico else '' }}" href="{{ url_for('taller.ordenes', sin_tecnico=1, activos=1) }}"><b>{{ k.sin_tecnico }}</b><span>sin técnico asignado</span></a>
+<a class="kpi ambar" href="{{ url_for('taller.ordenes', estado=E.ESPERA) }}"><b>{{ k.por_aprobar }}</b><span>esperan aprobación</span></a>
+<a class="kpi ok" href="{{ url_for('taller.ordenes', estado=E.LISTO) }}"><b>{{ k.listos }}</b><span>listos para entregar</span></a>
+<a class="kpi {{ 'ambar' if k.pagos_por_verificar else '' }}" href="{{ url_for('admin.lista_pagos') }}"><b>{{ k.pagos_por_verificar }}</b><span>pagos por verificar</span></a>
+<a class="kpi {{ 'falla' if k.stock_bajo else '' }}" href="{{ url_for('taller.repuestos', bajo=1) }}"><b>{{ k.stock_bajo }}</b><span>repuestos con stock bajo</span></a>
+</div>
+<div class="dos">
+<section class="panel"><div class="cabecera" style="margin-bottom:.6rem"><h2 style="margin:0">Ingresos confirmados</h2><span class="tenue">Este mes: <b>{{ k.ingresos_mes|soles }}</b>. Por cobrar: <b>{{ k.por_cobrar|soles }}</b></span></div>
+{% set maxv = (meses|map(attribute=1)|max) or 1 %}
+<svg class="grafico" viewBox="0 0 600 220" role="img" aria-label="Ingresos de los últimos 6 meses">
+{% for etq, v in meses %}{% set h = (v / maxv * 150)|round %}{% set xpos = 30 + loop.index0 * 95 %}
+<rect x="{{ xpos }}" y="{{ 180 - h }}" width="56" height="{{ h if h > 1 else 2 }}" rx="4" fill="{{ '#F2A900' if loop.last else '#2B4F86' }}"><title>{{ etq }}: {{ v|soles }}</title></rect>
+<text x="{{ xpos + 28 }}" y="200" text-anchor="middle">{{ etq }}</text><text x="{{ xpos + 28 }}" y="{{ 172 - h }}" text-anchor="middle" style="fill:#13294B;font-weight:600">{{ '%.0f'|format(v) }}</text>{% endfor %}
+<line x1="20" y1="180" x2="590" y2="180" stroke="#D5DDE8"/></svg></section>
+<section class="panel"><h2>Órdenes por estado</h2>{% set tot = (por_estado.values()|max) or 1 %}
+<div class="barras-h">{% for e, n in por_estado.items() %}<div><a href="{{ url_for('taller.ordenes', estado=e) }}" style="color:inherit">{{ e }}</a><i style="--c: {{ E.COLOR[e] }}; width: {{ (n / tot * 100)|round }}%"></i><b class="num">{{ n }}</b></div>{% endfor %}</div></section>
+</div>
+<section class="panel"><div class="cabecera" style="margin-bottom:.4rem"><h2 style="margin:0">Últimas órdenes</h2><a class="btn sec chico" href="{{ url_for('taller.ordenes') }}">Ver todas</a></div>
+<div class="tabla-env"><table><tr><th>Código</th><th>Cliente</th><th>Equipo</th><th>Estado</th><th>Prioridad</th><th>Técnico</th><th>Total</th></tr>{% for x in recientes %}{% include "taller/_fila_orden.html" %}{% endfor %}</table></div></section>
+<div class="dos"><section class="panel"><div class="cabecera" style="margin-bottom:.4rem"><h2 style="margin:0">Próximas citas</h2><a class="btn sec chico" href="{{ url_for('taller.agenda') }}">Ver agenda</a></div>{% for c in agenda %}<p style="margin:.4rem 0"><b>{{ c.fecha|dia }} {{ c.hora }}</b>, {{ c.cliente.nombre_completo }}<br><small class="tenue">{{ c.motivo }}</small></p>{% else %}<p class="tenue">Sin citas próximas.</p>{% endfor %}</section>
+<section class="panel"><h2>Equipos más atendidos</h2>{% set tt = (tipos|map(attribute=1)|max) or 1 %}<div class="barras-h">{% for t, n in tipos %}<div><span>{{ t }}</span><i style="width: {{ (n / tt * 100)|round }}%"></i><b class="num">{{ n }}</b></div>{% endfor %}</div>
+<p class="tenue" style="margin-top:1rem">Satisfacción promedio: <b>{{ k.satisfaccion or '—' }}</b> / 5</p></section></div>
+{% endblock %}

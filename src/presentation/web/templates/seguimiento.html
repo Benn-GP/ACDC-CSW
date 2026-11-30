@@ -1,0 +1,17 @@
+{% extends "publico.html" %}{% from "_macros.html" import traza, historial, estado with context %}
+{% block titulo %}Seguimiento de orden{% endblock %}
+{% block main %}<div class="envoltura seccion" style="max-width:820px">
+<h1>Seguimiento de tu orden</h1>
+<form class="panel rejilla" method="get" data-validar style="align-items:end">
+<label class="campo"><span>Código de orden</span><input name="codigo" value="{{ codigo }}" placeholder="OS-2026-0001" required></label>
+<label class="campo"><span>Últimos 4 dígitos de tu teléfono</span><input name="telefono" value="{{ telefono }}" inputmode="numeric" required pattern="\d{4,}"></label>
+<div class="campo"><button class="btn tinta">Consultar</button></div></form>
+{% if err %}<div class="nota falla"><p>{{ err }}</p></div>{% endif %}
+{% if sv %}<section class="panel">
+<div class="cabecera"><div><h2 style="margin:0">{{ sv.codigo }}</h2><p class="tenue">{{ sv.equipo.descripcion }} · registrado el {{ sv.fecha_solicitud|fecha }}</p></div>{{ estado(sv.estado) }}</div>
+{{ traza(sv) }}
+{% if sv.total %}<p><b>Cotización:</b> {{ sv.total|soles }} · <b>Pagado:</b> {{ sv.pagado|soles }} · <b>Saldo:</b> {{ sv.saldo|soles }}</p>{% endif %}
+<h3>Historial</h3>{{ historial(sv) }}
+<p class="tenue">Para aprobar la cotización o pagar en línea, <a href="{{ url_for('publico.login') }}">ingresa a tu cuenta</a> o llama al taller.</p>
+</section>{% endif %}
+</div>{% endblock %}
