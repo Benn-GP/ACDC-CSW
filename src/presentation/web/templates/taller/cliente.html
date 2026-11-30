@@ -1,0 +1,7 @@
+{% extends "app.html" %}{% from "_macros.html" import campo, csrf_input with context %}
+{% block titulo %}{{ c.nombre_completo }}{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>{{ c.nombre_completo }}</h1><p class="tenue">Cliente desde {{ c.creado_en|dia }}{% if c.usuario_id %} · tiene cuenta web{% endif %}</p></div><a class="btn" href="{{ url_for('taller.recepcion', cliente_id=c.id) }}">Nueva orden para este cliente</a></div>
+<div class="dos"><section class="panel"><h2>Órdenes</h2>{% if ordenes %}<div class="tabla-env"><table><tr><th>Código</th><th>Cliente</th><th>Equipo</th><th>Estado</th><th>Prioridad</th><th>Técnico</th><th>Total</th></tr>{% for x in ordenes %}{% include "taller/_fila_orden.html" %}{% endfor %}</table></div>{% else %}<p class="tenue">Todavía no tiene órdenes.</p>{% endif %}
+<h3 style="margin-top:1.2rem">Equipos</h3>{% for e in c.equipos %}<p style="margin:.2rem 0">{{ e.descripcion }}{% if e.numero_serie %} <span class="tenue">S/N {{ e.numero_serie }}</span>{% endif %}</p>{% else %}<p class="tenue">Sin equipos.</p>{% endfor %}</section>
+<form class="panel" method="post" data-validar>{{ csrf_input() }}<h2>Datos</h2>{{ campo('nombres', 'Nombres', err, val) }}{{ campo('apellidos', 'Apellidos', err, val) }}{{ campo('documento', 'DNI o RUC', err, val, req=false) }}{{ campo('telefono', 'Teléfono', err, val, 'tel') }}{{ campo('direccion', 'Dirección', err, val) }}{{ campo('email', 'Correo', err, val, 'email', req=false) }}<button class="btn tinta">Guardar cambios</button></form></div>
+{% endblock %}

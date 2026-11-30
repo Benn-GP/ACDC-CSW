@@ -1,0 +1,38 @@
+{% macro logo(t=34) %}<svg width="{{ t }}" height="{{ t }}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#F2A900"/><path d="M22.5 6 11 22h7.5L17 34l12-16.5h-7.5z" fill="#13294B"/><circle cx="8" cy="8" r="2" fill="#13294B"/><circle cx="32" cy="32" r="2" fill="#13294B"/></svg>{% endmacro %}
+
+{% macro campo(nombre, etiqueta, err={}, val={}, tipo="text", ayuda="", req=true, extra="", min=none, max=none) %}
+<label class="campo{% if err.get(nombre) %} error{% endif %}"><span>{{ etiqueta }}{% if not req %} <small>(opcional)</small>{% endif %}</span>
+{% if tipo == "textarea" %}<textarea name="{{ nombre }}" {% if req %}required{% endif %} {% if max %}maxlength="{{ max }}"{% endif %} {% if min %}minlength="{{ min }}"{% endif %} {{ extra|safe }}>{{ val.get(nombre, '') }}</textarea>
+{% else %}<input type="{{ tipo }}" name="{{ nombre }}" value="{{ val.get(nombre, '') }}" {% if req %}required{% endif %} {% if max %}maxlength="{{ max }}"{% endif %} {% if min %}minlength="{{ min }}"{% endif %} {{ extra|safe }}>{% endif %}
+{% if ayuda %}<small>{{ ayuda }}</small>{% endif %}
+{% if err.get(nombre) %}<span class="msg-error" data-servidor="1">{{ err[nombre] }}</span>{% endif %}</label>
+{% endmacro %}
+
+{% macro selector(nombre, etiqueta, opciones, err={}, val={}, vacio="Elige una opción", ayuda="") %}
+<label class="campo{% if err.get(nombre) %} error{% endif %}"><span>{{ etiqueta }}</span>
+<select name="{{ nombre }}" required>{% if vacio %}<option value="">{{ vacio }}</option>{% endif %}{% for o in opciones %}<option {% if val.get(nombre) == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+{% if ayuda %}<small>{{ ayuda }}</small>{% endif %}
+{% if err.get(nombre) %}<span class="msg-error" data-servidor="1">{{ err[nombre] }}</span>{% endif %}</label>
+{% endmacro %}
+
+{% macro estado(e) %}<span class="estado" style="--c: {{ E.COLOR.get(e, '#64748B') }}">{{ e }}</span>{% endmacro %}
+
+{% macro traza(sv) %}
+{% set i = E.FLUJO.index(sv.estado) if sv.estado in E.FLUJO else -1 %}
+{% set ultimo = sv.historial|selectattr('estado_nuevo','in',E.FLUJO)|list|last %}
+{% set alcanzado = E.FLUJO.index(ultimo.estado_nuevo) if sv.estado == E.CANCELADO and ultimo else i %}
+<div class="traza{% if sv.estado == E.CANCELADO %} cancelada{% endif %}" style="--avance: {{ (alcanzado if alcanzado > 0 else 0) / 5 }}" role="img" aria-label="Avance de la orden: {{ sv.estado }}">
+{% for paso in E.FLUJO %}<div class="paso {% if loop.index0 < alcanzado or (sv.estado == E.ENTREGADO) %}hecho{% elif loop.index0 == alcanzado and sv.estado != E.CANCELADO %}actual{% endif %}"><i></i><span>{{ paso }}</span></div>{% endfor %}
+</div>
+<p class="tenue" style="margin-top:-.2rem">{{ E.DESCRIPCION[sv.estado] }}</p>
+{% endmacro %}
+
+{% macro historial(sv) %}
+<ol class="linea-tiempo">{% for h in sv.historial|reverse %}<li style="--c: {{ E.COLOR.get(h.estado_nuevo) }}"><b>{{ h.estado_nuevo }}</b>{% if h.nota %} — {{ h.nota }}{% endif %}<small>{{ h.fecha|fecha }} · {{ h.usuario }}</small></li>{% endfor %}</ol>
+{% endmacro %}
+
+{% macro vacio(titulo, texto, enlace=none, boton=none) %}
+<div class="vacio"><b>{{ titulo }}</b><p style="margin:0 auto 1rem">{{ texto }}</p>{% if enlace %}<a class="btn" href="{{ enlace }}">{{ boton }}</a>{% endif %}</div>
+{% endmacro %}
+
+{% macro csrf_input() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}

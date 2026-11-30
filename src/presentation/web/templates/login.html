@@ -1,0 +1,12 @@
+{% extends "publico.html" %}
+{% block titulo %}Ingresar{% endblock %}
+{% block main %}<div class="envoltura seccion" style="max-width:460px">
+<form class="panel" method="post" data-validar><input type="hidden" name="csrf" value="{{ csrf }}">
+<h1>Ingresar</h1><p class="tenue">Clientes y personal del taller usan la misma pantalla.</p>
+<label class="campo"><span>Correo</span><input type="email" name="email" value="{{ email }}" required autocomplete="username" autofocus></label>
+<label class="campo"><span>Contraseña</span><input type="password" name="clave" required autocomplete="current-password"></label>
+<button class="btn tinta" style="width:100%;justify-content:center">Ingresar</button>
+<p class="tenue" style="margin-top:1rem">¿Primera vez? <a href="{{ url_for('publico.registro') }}">Crea tu cuenta de cliente</a>.</p>
+</form>
+<div class="nota info" data-id="demo"><div><p><b>Cuentas de demostración</b></p><p>admin@acdc.pe / Admin2026 · tecnico@acdc.pe / Tecnico2026 · cliente@acdc.pe / Cliente2026</p></div><button class="cerrar" type="button" aria-label="Ocultar">×</button></div>
+</div>{% endblock %}

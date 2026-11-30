@@ -1,0 +1,9 @@
+{% extends "app.html" %}{% from "_macros.html" import csrf_input, vacio with context %}
+{% block titulo %}Agenda de citas{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Agenda de citas</h1><p class="tenue">Citas confirmadas desde hoy.</p></div></div>
+<section class="panel">{% if lista %}<div class="tabla-env"><table><tr><th>Fecha</th><th>Hora</th><th>Cliente</th><th>Teléfono</th><th>Motivo</th><th></th></tr>
+{% for c in lista %}<tr><td><b>{{ c.fecha|dia }}</b></td><td>{{ c.hora }}</td><td><a href="{{ url_for('taller.cliente', cid=c.cliente_id) }}">{{ c.cliente.nombre_completo }}</a></td><td>{{ c.cliente.telefono }}</td><td>{{ c.motivo }}</td>
+<td><div class="fila-btn"><form method="post">{{ csrf_input() }}<input type="hidden" name="id" value="{{ c.id }}"><input type="hidden" name="estado" value="Atendida"><button class="btn ok chico">Atendida</button></form>
+<form method="post" data-confirmar="Se cancelará la cita de {{ c.cliente.nombre_completo }}." data-boton="Cancelar cita">{{ csrf_input() }}<input type="hidden" name="id" value="{{ c.id }}"><input type="hidden" name="estado" value="Cancelada"><button class="btn peligro chico">Cancelar</button></form></div></td></tr>{% endfor %}</table></div>
+{% else %}{{ vacio('Sin citas próximas', 'Los clientes agendan desde su cuenta web.') }}{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "app.html" %}{% from "_macros.html" import campo, selector, csrf_input with context %}
+{% block titulo %}Usuarios{% endblock %}
+{% block ayuda %}<ol><li>Crea cuentas para técnicos y administradores. Los clientes crean la suya desde la web.</li><li>Desactiva una cuenta en lugar de borrarla: así se conserva su historial.</li><li>No puedes cambiar tu propio rol ni desactivarte.</li></ol>{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Usuarios</h1></div><div class="fila-btn"><a class="btn sec chico {{ 'tinta' if not rol }}" href="{{ url_for('admin.usuarios') }}">Todos</a>{% for r in roles %}<a class="btn chico {{ 'tinta' if rol == r else 'sec' }}" href="{{ url_for('admin.usuarios', rol=r) }}">{{ r }}</a>{% endfor %}<button class="btn" type="button" data-abrir="nuevo-u">Crear usuario</button></div></div>
+<section class="panel"><div class="tabla-env"><table><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Último acceso</th><th>Estado</th><th></th></tr>
+{% for x in lista %}<tr><td><b>{{ x.nombre_completo }}</b></td><td>{{ x.email }}</td>
+<td>{% if x.id != u.id %}<form method="post" class="fila-btn">{{ csrf_input() }}<input type="hidden" name="accion" value="rol"><input type="hidden" name="id" value="{{ x.id }}"><select name="rol" aria-label="Rol de {{ x.nombre_completo }}" style="width:auto" onchange="this.form.submit()">{% for r in roles %}<option {% if x.rol == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></form>{% else %}{{ x.rol }} (tú){% endif %}</td>
+<td>{{ x.ultimo_acceso|fecha }}</td><td>{{ 'Activa' if x.activo else 'Desactivada' }}</td>
+<td>{% if x.id != u.id %}<form method="post" data-confirmar="{{ 'Se desactivará' if x.activo else 'Se activará' }} la cuenta de {{ x.nombre_completo }}." data-boton="Confirmar">{{ csrf_input() }}<input type="hidden" name="accion" value="activo"><input type="hidden" name="id" value="{{ x.id }}"><input type="hidden" name="valor" value="{{ '0' if x.activo else '1' }}"><button class="btn {{ 'peligro' if x.activo else 'sec' }} chico">{{ 'Desactivar' if x.activo else 'Activar' }}</button></form>{% endif %}</td></tr>{% endfor %}</table></div></section>
+<dialog id="nuevo-u" {% if abrir %}data-abierto="1"{% endif %}><form method="post" data-validar>{{ csrf_input() }}<div class="cuerpo"><h3>Crear usuario</h3>
+<div class="rejilla">{{ campo('nombres', 'Nombres', err, val) }}{{ campo('apellidos', 'Apellidos', err, val) }}</div>{{ campo('email', 'Correo', err, val, 'email') }}<div class="rejilla">{{ campo('telefono', 'Teléfono', err, val, 'tel') }}{{ selector('rol', 'Rol', roles, err, val) }}</div>
+{{ campo('clave', 'Contraseña inicial', err, {}, 'password', 'Mínimo 8 caracteres, con letras y números.', min=8) }}</div>
+<div class="acciones"><button class="btn sec" type="button" data-cerrar>Cancelar</button><button class="btn tinta">Crear usuario</button></div></form></dialog>
+{% endblock %}

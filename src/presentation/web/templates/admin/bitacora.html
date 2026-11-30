@@ -1,0 +1,6 @@
+{% extends "app.html" %}
+{% block titulo %}Bitácora{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Bitácora</h1><p class="tenue">Registro de quién hizo qué y cuándo. Últimos 300 movimientos.</p></div></div>
+<form class="panel fila-btn" method="get" style="align-items:end"><label class="campo" style="flex:1;margin:0"><span>Buscar</span><input name="q" value="{{ q }}" placeholder="Correo, código de orden o acción"></label><button class="btn sec">Buscar</button></form>
+<section class="panel"><div class="tabla-env"><table><tr><th>Fecha</th><th>Usuario</th><th>Acción</th></tr>{% for b in lista %}<tr><td style="white-space:nowrap">{{ b.fecha|fecha }}</td><td>{{ b.usuario }}</td><td>{{ b.accion }}</td></tr>{% else %}<tr><td colspan="3" class="tenue">Sin movimientos.</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

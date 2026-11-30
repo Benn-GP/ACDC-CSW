@@ -1,0 +1,17 @@
+{% extends "app.html" if u and u.rol == 'Cliente' else "publico.html" %}{% from "_macros.html" import campo, csrf_input, vacio with context %}
+{% block titulo %}Equipos reacondicionados{% endblock %}
+{% block ayuda %}<ol><li>Todos los equipos fueron revisados en el taller y tienen garantía.</li><li>Pulsa «Me interesa» y deja tus datos: te contactamos para coordinar la compra.</li></ol>{% endblock %}
+{% block main %}<div class="{% if not (u and u.rol == 'Cliente') %}envoltura seccion{% endif %}">
+<div class="cabecera"><div><h1>Equipos reacondicionados</h1><p class="tenue">Equipos recuperados en el taller, probados y con garantía. Comprar uno evita que termine como residuo.</p></div></div>
+{% if equipos %}<div class="tarjetas">{% for e in equipos %}<article class="equipo-r">
+<h3>{{ e.nombre }}</h3><span class="tenue">{{ e.marca }} {{ e.modelo }} · {{ e.estado_tecnico }}</span><p style="margin:0">{{ e.descripcion }}</p>
+<span class="precio">{{ e.precio|soles }}</span>{% if e.ahorro %}<span class="ahorro">Ahorras {{ e.ahorro|soles }} frente a uno nuevo</span>{% endif %}
+<span class="tenue">Garantía {{ e.garantia_dias }} días · {{ e.stock }} disponible{{ 's' if e.stock != 1 }}</span>
+<button class="btn" type="button" data-abrir="int-{{ e.id }}" style="margin-top:.4rem;align-self:flex-start">Me interesa</button>
+<dialog id="int-{{ e.id }}" {% if abierto == e.id|string %}data-abierto="1"{% endif %}><form method="post" data-validar>{{ csrf_input() }}<input type="hidden" name="equipo_id" value="{{ e.id }}">
+<div class="cuerpo"><h3>{{ e.nombre }}</h3><p class="tenue">Déjanos tus datos y te contactamos para coordinar.</p>
+{{ campo('nombre', 'Nombre completo', err, val, min=3, max=80) }}{{ campo('email', 'Correo', err, val, 'email') }}{{ campo('telefono', 'Teléfono o WhatsApp', err, val, 'tel') }}{{ campo('mensaje', 'Mensaje', err, val, 'textarea', req=false, max=300) }}</div>
+<div class="acciones"><button class="btn sec" type="button" data-cerrar>Cancelar</button><button class="btn tinta">Enviar solicitud</button></div></form></dialog>
+</article>{% endfor %}</div>
+{% else %}{{ vacio('No hay equipos disponibles ahora', 'Vuelve pronto: publicamos equipos nuevos cada semana.') }}{% endif %}
+</div>{% endblock %}

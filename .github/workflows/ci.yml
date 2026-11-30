@@ -56,7 +56,10 @@ jobs:
         run: docker compose up -d
       - name: Comprobar que la web responde
         if: hashFiles('run_web.py') != ''
-        run: curl --retry 20 --retry-delay 3 --retry-connrefused -fsS http://localhost:5000/salud
+        run: curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://localhost:5000/salud
+      - name: Ver logs del contenedor si falla
+        if: failure()
+        run: docker compose logs  
       - name: Detener
         if: always()
         run: docker compose down

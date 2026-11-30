@@ -1,0 +1,13 @@
+{% extends "app.html" %}{% from "_macros.html" import vacio with context %}
+{% block titulo %}Órdenes de servicio{% endblock %}
+{% block ayuda %}<ol><li>Busca por código, nombre, teléfono o falla.</li><li>Combina filtros de estado y técnico; pulsa una fila para abrir la orden.</li></ol>{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Órdenes de servicio</h1><p class="tenue">{{ lista|length }} resultado{{ 's' if lista|length != 1 }}</p></div><a class="btn" href="{{ url_for('taller.recepcion') }}">Nueva orden en mostrador</a></div>
+<form class="panel rejilla" method="get" style="align-items:end">
+<label class="campo"><span>Buscar</span><input name="q" value="{{ f.get('q','') }}" placeholder="Código, cliente, teléfono o falla"></label>
+<label class="campo"><span>Estado</span><select name="estado"><option value="">Todos</option>{% for e in E.TODOS %}<option {% if f.get('estado') == e %}selected{% endif %}>{{ e }}</option>{% endfor %}</select></label>
+<label class="campo"><span>Técnico</span><select name="tecnico"><option value="">Todos</option>{% for t in tecnicos %}<option value="{{ t.id }}" {% if f.get('tecnico') == t.id|string %}selected{% endif %}>{{ t.nombre_completo }}</option>{% endfor %}</select></label>
+<div class="campo"><label class="check"><input type="checkbox" name="activos" value="1" {% if f.get('activos') %}checked{% endif %}> Solo en el taller</label><label class="check"><input type="checkbox" name="sin_tecnico" value="1" {% if f.get('sin_tecnico') %}checked{% endif %}> Sin técnico</label></div>
+<div class="campo fila-btn"><button class="btn tinta">Filtrar</button><a class="btn sec" href="{{ url_for('taller.ordenes') }}">Limpiar</a></div></form>
+<section class="panel">{% if lista %}<div class="tabla-env"><table><tr><th>Código</th><th>Cliente</th><th>Equipo</th><th>Estado</th><th>Prioridad</th><th>Técnico</th><th>Total</th></tr>{% for x in lista %}{% include "taller/_fila_orden.html" %}{% endfor %}</table></div>
+{% else %}{{ vacio('Sin resultados', 'Prueba con otro filtro o registra una orden nueva.', url_for('taller.recepcion'), 'Nueva orden en mostrador') }}{% endif %}</section>
+{% endblock %}

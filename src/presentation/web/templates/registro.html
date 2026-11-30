@@ -1,0 +1,11 @@
+{% extends "publico.html" %}{% from "_macros.html" import campo with context %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block main %}<div class="envoltura seccion" style="max-width:720px">
+<form class="panel" method="post" data-validar><input type="hidden" name="csrf" value="{{ csrf }}">
+<h1>Crea tu cuenta</h1><p class="tenue">Con tu cuenta registras equipos, apruebas cotizaciones y pagas en línea. Si ya dejaste un equipo en el taller, usa el mismo DNI y verás tus órdenes.</p>
+<div class="rejilla">{{ campo('nombres', 'Nombres', err, val, min=2, max=60) }}{{ campo('apellidos', 'Apellidos', err, val, min=2, max=60) }}
+{{ campo('documento', 'DNI o RUC', err, val, req=false, extra='inputmode="numeric" pattern="\\d{8}|\\d{11}" data-msg="DNI de 8 dígitos o RUC de 11."') }}{{ campo('telefono', 'Celular', err, val, 'tel', 'Te avisaremos por WhatsApp.', extra='pattern="\\+?[0-9 ]{7,15}"') }}</div>
+{{ campo('direccion', 'Dirección', err, val, min=5, max=120) }}{{ campo('email', 'Correo', err, val, 'email') }}
+<div class="rejilla">{{ campo('clave', 'Contraseña', err, {}, 'password', 'Mínimo 8 caracteres, con letras y números.', min=8) }}{{ campo('confirmar', 'Repite la contraseña', err, {}, 'password', min=8) }}</div>
+<button class="btn tinta">Crear cuenta</button> <span class="tenue">¿Ya tienes cuenta? <a href="{{ url_for('publico.login') }}">Ingresa</a></span>
+</form></div>{% endblock %}

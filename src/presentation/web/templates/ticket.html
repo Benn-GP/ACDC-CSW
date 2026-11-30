@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ticket {{ sv.codigo }}</title><link rel="stylesheet" href="{{ url_for('static', filename='acdc.css') }}"></head>
+<body style="background:#fff"><div class="ticket">
+<h1>{{ EMPRESA.nombre }}</h1><p style="text-align:center;margin:0 auto">{{ EMPRESA.direccion }}<br>WhatsApp {{ EMPRESA.telefono }}</p>
+<div class="linea"></div>
+<table><tr><td>Orden</td><td><b>{{ sv.codigo }}</b></td></tr><tr><td>Fecha</td><td>{{ sv.fecha_solicitud|fecha }}</td></tr>
+<tr><td>Cliente</td><td>{{ sv.cliente.nombre_completo }}</td></tr><tr><td>Teléfono</td><td>{{ sv.cliente.telefono }}</td></tr>
+<tr><td>Equipo</td><td>{{ sv.equipo.descripcion }}{% if sv.equipo.numero_serie %} (S/N {{ sv.equipo.numero_serie }}){% endif %}</td></tr>
+<tr><td>Servicio</td><td>{{ sv.tipo_servicio }}</td></tr><tr><td>Estado</td><td>{{ sv.estado }}</td></tr>
+{% if sv.accesorios %}<tr><td>Accesorios</td><td>{{ sv.accesorios }}</td></tr>{% endif %}</table>
+<p><b>Falla reportada:</b> {{ sv.falla }}</p>
+{% if sv.cotizacion %}<div class="linea"></div><table>
+<tr><td>Mano de obra</td><td style="text-align:right">{{ sv.cotizacion.mano_obra|soles }}</td></tr>
+{% for d in sv.cotizacion.detalle %}<tr><td>{{ d.cantidad }} × {{ d.repuesto.nombre }}</td><td style="text-align:right">{{ d.subtotal|soles }}</td></tr>{% endfor %}
+<tr><td><b>Total</b></td><td style="text-align:right"><b>{{ sv.cotizacion.total|soles }}</b></td></tr>
+<tr><td>Pagado</td><td style="text-align:right">{{ sv.pagado|soles }}</td></tr><tr><td>Saldo</td><td style="text-align:right">{{ sv.saldo|soles }}</td></tr></table>{% endif %}
+<div class="linea"></div>
+<p style="font-size:.85rem">Consulta el estado en la web con tu código y los últimos 4 dígitos de tu teléfono. Garantía de {{ sv.garantia_dias }} días desde la entrega. Equipos no recogidos en 60 días después de avisar pasan a almacén.</p>
+<p style="margin-top:2.5rem;text-align:center">_______________________<br>Firma del cliente</p>
+<div class="fila-btn no-imprimir" style="justify-content:center"><button class="btn" onclick="print()">Imprimir</button><button class="btn sec" onclick="history.back()">Volver</button></div>
+</div></body></html>

@@ -1,0 +1,37 @@
+{% extends "publico.html" %}{% from "_macros.html" import csrf_input with context %}
+{% block titulo %}Servicio técnico en Cusco{% endblock %}
+{% block main %}
+<section class="heroe"><div class="envoltura">
+<div>
+<h1>Tu equipo, reparado y con seguimiento en cada paso.</h1>
+<p>Reparamos televisores, laptops, celulares, línea blanca y equipos de sonido en Wanchaq. Te enviamos la cotización antes de tocar nada y ves el avance desde tu celular.</p>
+<div class="fila-btn" style="margin-top:1.4rem">
+<a class="btn" href="{{ url_for('cliente.solicitar') if u and u.rol == 'Cliente' else url_for('publico.registro') }}">Registrar mi equipo</a>
+<a class="btn sec" href="https://wa.me/{{ EMPRESA.whatsapp }}">Escribir por WhatsApp</a></div>
+<p class="tenue" style="margin-top:1.2rem;color:#9fb2d0">{{ kpi.total_servicios }} órdenes atendidas con el sistema · satisfacción {{ kpi.satisfaccion or '—' }}/5</p>
+</div>
+<form class="tarjeta-seguir" method="get" action="{{ url_for('publico.seguimiento') }}" data-validar>
+<h2>¿Ya dejaste tu equipo?</h2>
+<p class="tenue">Escribe el código de tu ticket y los últimos 4 dígitos de tu teléfono.</p>
+<div class="traza" style="--avance: .6" aria-hidden="true">{% for p in E.FLUJO %}<div class="paso {% if loop.index0 < 3 %}hecho{% elif loop.index0 == 3 %}actual{% endif %}"><i></i><span>{{ p }}</span></div>{% endfor %}</div>
+<label class="campo"><span>Código de orden</span><input name="codigo" placeholder="OS-2026-0001" required pattern="[Oo][Ss]-\d{4}-\d{4,}" data-msg="El código tiene la forma OS-2026-0001."></label>
+<label class="campo"><span>Últimos 4 dígitos de tu teléfono</span><input name="telefono" inputmode="numeric" required pattern="\d{4,}" maxlength="15" data-msg="Escribe al menos 4 dígitos."></label>
+<button class="btn tinta">Ver el estado</button>
+</form>
+</div></section>
+
+<section class="seccion"><div class="envoltura">
+<h2>Así trabajamos</h2>
+<ol class="pasos-servicio">
+<li><b>Registras el equipo</b>Desde la web o en el mostrador. Recibes un código de seguimiento.</li>
+<li><b>Lo diagnosticamos</b>Anotamos cómo llegó y buscamos la falla.</li>
+<li><b>Apruebas la cotización</b>Mano de obra y repuestos por separado, sin cobros sorpresa.</li>
+<li><b>Lo recoges con garantía</b>Pagas con Yape, Plin, transferencia o efectivo. 90 días de garantía.</li>
+</ol>
+</div></section>
+
+{% if equipos %}<section class="seccion" style="background:#fff"><div class="envoltura">
+<div class="cabecera"><div><h2>Equipos reacondicionados</h2><p class="tenue">Revisados en el taller, con garantía. Menos residuos electrónicos en Cusco.</p></div><a class="btn sec" href="{{ url_for('publico.catalogo') }}">Ver todo el catálogo</a></div>
+<div class="tarjetas">{% for e in equipos %}<article class="equipo-r"><h3>{{ e.nombre }}</h3><span class="tenue">{{ e.descripcion }}</span><span class="precio">{{ e.precio|soles }}</span>{% if e.ahorro %}<span class="ahorro">Ahorras {{ e.ahorro|soles }} frente a uno nuevo</span>{% endif %}<span class="tenue">Garantía de {{ e.garantia_dias }} días</span></article>{% endfor %}</div>
+</div></section>{% endif %}
+{% endblock %}
