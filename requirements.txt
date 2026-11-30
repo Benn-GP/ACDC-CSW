@@ -1,4 +1,5 @@
-pytest
-ruff
-sqlalchemy
-customtkinter>=5.2.2
+# Dependencias de ejecución (web + escritorio)
+flask>=3.0,<4
+sqlalchemy>=2.0,<3
+werkzeug>=3.0
+customtkinter>=5.2
