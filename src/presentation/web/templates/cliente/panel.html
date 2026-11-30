@@ -1,0 +1,13 @@
+{% extends "app.html" %}{% from "_macros.html" import estado, traza, vacio with context %}
+{% block titulo %}Mi cuenta{% endblock %}
+{% block ayuda %}<ol><li><b>Registrar equipo</b>: cuéntanos la falla y recibe un código de seguimiento.</li><li>Cuando el técnico termine el diagnóstico verás un aviso para <b>aprobar o rechazar la cotización</b>.</li><li>Puedes informar tu pago con Yape, Plin o transferencia; el taller lo confirma.</li><li>Si no sabes qué le pasa a tu equipo, abre el <b>Asistente</b> (abajo a la derecha).</li></ol>{% endblock %}
+{% block main %}
+<div class="cabecera"><div><h1>Hola, {{ c.nombres }}</h1><p class="tenue">Aquí ves en qué va cada uno de tus equipos.</p></div><a class="btn" href="{{ url_for('cliente.solicitar') }}">Registrar un equipo</a></div>
+<div class="nota info" data-id="bienvenida-cliente"><p>¿No sabes qué falla tiene tu equipo? Abre el <b>Asistente</b> abajo a la derecha y te orienta antes de registrarlo.</p><button class="cerrar" type="button" aria-label="Ocultar consejo">×</button></div>
+{% for x in por_aprobar %}<div class="nota"><div><p><b>{{ x.codigo }} necesita tu respuesta.</b> El diagnóstico de tu {{ x.equipo.descripcion }} está listo: {{ x.total|soles }}.</p></div><a class="btn chico" style="margin-left:auto" href="{{ url_for('cliente.orden', sid=x.id) }}">Revisar cotización</a></div>{% endfor %}
+{% if proxima %}<div class="nota ok"><p>Tienes cita el <b>{{ proxima.fecha|dia }} a las {{ proxima.hora }}</b>: {{ proxima.motivo }}.</p></div>{% endif %}
+{% if activas %}{% for x in activas %}<section class="panel"><div class="cabecera" style="margin-bottom:0"><div><h2 style="margin:0"><a href="{{ url_for('cliente.orden', sid=x.id) }}" style="text-decoration:none;color:inherit">{{ x.equipo.descripcion }}</a></h2><p class="tenue">{{ x.codigo }}, registrado el {{ x.fecha_solicitud|dia }}</p></div>{{ estado(x.estado) }}</div>{{ traza(x) }}<a class="btn sec chico" href="{{ url_for('cliente.orden', sid=x.id) }}">Ver detalle</a></section>{% endfor %}
+{% else %}<section class="panel">{{ vacio('No tienes equipos en el taller', 'Registra tu equipo y te avisamos en cada etapa de la reparación.', url_for('cliente.solicitar'), 'Registrar un equipo') }}</section>{% endif %}
+{% if recientes %}<section class="panel"><h2>Historial</h2><div class="tabla-env"><table><tr><th>Código</th><th>Equipo</th><th>Estado</th><th>Total</th></tr>
+{% for x in recientes %}<tr data-href="{{ url_for('cliente.orden', sid=x.id) }}"><td><a class="codigo" href="{{ url_for('cliente.orden', sid=x.id) }}">{{ x.codigo }}</a></td><td>{{ x.equipo.descripcion }}</td><td>{{ estado(x.estado) }}</td><td class="num">{{ x.total|soles if x.total else '—' }}</td></tr>{% endfor %}</table></div></section>{% endif %}
+{% endblock %}

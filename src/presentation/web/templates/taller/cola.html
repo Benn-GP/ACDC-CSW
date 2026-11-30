@@ -1,0 +1,9 @@
+{% extends "app.html" %}{% from "_macros.html" import vacio with context %}
+{% block titulo %}Mi cola de trabajo{% endblock %}
+{% block ayuda %}<ol><li><b>Por recibir</b>: órdenes nuevas sin técnico. Ábrelas y pulsa «Tomar orden».</li><li><b>Mis equipos</b>: lo que tienes en diagnóstico o reparación, ordenado por urgencia.</li><li>En cada orden sigue los pasos: recepción, diagnóstico y cotización, reparación y control de calidad.</li><li>El cliente recibe un aviso automático en cada cambio de estado.</li></ol>{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Mi cola de trabajo</h1><p class="tenue">Ordenada por urgencia y antigüedad.</p></div><a class="btn" href="{{ url_for('taller.recepcion') }}">Nueva orden en mostrador</a></div>
+<div class="nota info" data-id="cola-tecnico"><p>Empieza por la pestaña <b>Por recibir</b> para tomar equipos nuevos. Las órdenes de prioridad alta aparecen primero.</p><button class="cerrar" type="button" aria-label="Ocultar">×</button></div>
+<div class="fila-btn" style="margin-bottom:1rem" role="tablist">{% for v, t in [('mios','Mis equipos'),('recibir','Por recibir'),('listos','Listos para entregar')] %}<a role="tab" aria-selected="{{ 'true' if vista == v else 'false' }}" class="btn {{ 'tinta' if vista == v else 'sec' }}" href="{{ url_for('taller.inicio', vista=v) }}">{{ t }} ({{ cuentas[v] }})</a>{% endfor %}</div>
+<section class="panel">{% if lista %}<div class="tabla-env"><table><tr><th>Código</th><th>Cliente</th><th>Equipo</th><th>Estado</th><th>Prioridad</th><th>Técnico</th><th>Total</th></tr>{% for x in lista %}{% include "taller/_fila_orden.html" %}{% endfor %}</table></div>
+{% else %}{{ vacio('Nada pendiente aquí', 'Revisa la pestaña «Por recibir» para tomar equipos nuevos.') }}{% endif %}</section>
+{% endblock %}

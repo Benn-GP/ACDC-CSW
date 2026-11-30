@@ -1,0 +1,74 @@
+{% extends "app.html" %}{% from "_macros.html" import estado, traza, historial, campo, csrf_input with context %}
+{% block titulo %}{{ sv.codigo }}{% endblock %}
+{% block ayuda %}<ol><li>El recuadro <b>Siguiente paso</b> muestra solo la acción que corresponde al estado actual.</li><li><b>Recepción</b>: marca los accesorios y anota cómo llegó el equipo.</li><li><b>Cotización</b>: escribe el diagnóstico, la mano de obra y las cantidades de repuestos; el total se calcula solo y el stock se reserva.</li><li>Si el cliente responde por teléfono, registra su aprobación con los botones de esa sección.</li><li>Para entregar, el pago debe estar completo y confirmado.</li><li>«Avisar por WhatsApp» abre un mensaje listo para enviar desde tu celular.</li></ol>{% endblock %}
+{% block main %}
+{% set propio = sv.tecnico_id == u.id %}{% set puede = propio or u.rol == 'Admin' %}
+{% if request.args.get('ticket') %}<div class="nota ok"><div><p><b>Orden {{ sv.codigo }} creada.</b> Imprime el ticket y entrégalo al cliente: con ese código sigue su equipo en la web.</p></div><a class="btn chico" style="margin-left:auto" href="{{ url_for('publico.ticket', sid=sv.id) }}" target="_blank">Imprimir ticket</a></div>{% endif %}
+<div class="cabecera"><div><h1>{{ sv.codigo }} · {{ sv.equipo.descripcion }}</h1><p class="tenue">{{ sv.cliente.nombre_completo }} · {{ dias }} día{{ 's' if dias != 1 }} en el taller · canal {{ sv.canal }}</p></div>
+<div class="fila-btn">{{ estado(sv.estado) }}<a class="btn sec chico" href="{{ whatsapp }}" target="_blank" rel="noopener">Avisar por WhatsApp</a><a class="btn sec chico" href="{{ url_for('publico.ticket', sid=sv.id) }}" target="_blank">Ticket</a></div></div>
+<section class="panel">{{ traza(sv) }}</section>
+<div class="dos"><div>
+<section class="panel" style="border-top:5px solid var(--ambar)"><h2>Siguiente paso</h2>
+{% if sv.estado == E.REGISTRADO %}
+  {% if u.rol == 'Tecnico' and not sv.tecnico_id %}<p>Esta orden no tiene técnico. Tómala para empezar a trabajarla.</p><form method="post">{{ csrf_input() }}<input type="hidden" name="accion" value="tomar"><button class="btn">Tomar orden</button></form>
+  {% elif puede %}<form method="post" data-validar>{{ csrf_input() }}<input type="hidden" name="accion" value="recepcion"><p>Registra cómo llegó el equipo. Esto protege al cliente y al taller.</p>
+  <fieldset><legend>Accesorios recibidos</legend>{% for a in ['Cargador', 'Cable de poder', 'Batería', 'Control remoto', 'Funda o estuche', 'Chip / memoria'] %}<label class="check"><input type="checkbox" name="accesorios" value="{{ a }}" {% if a in sv.accesorios %}checked{% endif %}> {{ a }}</label>{% endfor %}</fieldset>
+  {{ campo('observaciones', 'Estado físico y observaciones', err, form, 'textarea', 'Rayones, golpes, piezas faltantes, contraseña de acceso, etc.', req=false, max=300) }}
+  <button class="btn">Registrar recepción y pasar a diagnóstico</button></form>
+  {% else %}<p>Esta orden la tiene {{ sv.tecnico.nombre_completo }}.</p>{% endif %}
+{% elif sv.estado == E.DIAGNOSTICO %}
+  {% if puede %}<form method="post" id="form-cotizar" data-validar>{{ csrf_input() }}<input type="hidden" name="accion" value="cotizar">
+  {{ campo('diagnostico', 'Diagnóstico técnico', err, form, 'textarea', 'Explica la falla en palabras que el cliente entienda.', min=10, max=500) }}
+  {{ campo('mano_obra', 'Mano de obra (S/)', err, form, extra='inputmode="decimal" pattern="\\d+([.,]\\d{1,2})?" data-msg="Escribe un monto, por ejemplo 60 o 60.50."') }}
+  <fieldset><legend>Repuestos a usar</legend>{% if err.repuestos %}<p class="msg-error">{{ err.repuestos }}</p>{% endif %}
+  <div class="tabla-env" style="max-height:260px;overflow-y:auto"><table><tr><th>Repuesto</th><th>Stock</th><th>Precio</th><th style="width:90px">Cant.</th></tr>
+  {% for r in repuestos %}<tr><td>{{ r.nombre }}</td><td class="num {{ 'prioridad-Alta' if r.stock_bajo }}">{{ r.stock }}</td><td class="num">{{ r.precio|soles }}</td><td><input type="number" min="0" max="{{ r.stock }}" name="rep_{{ r.id }}" value="{{ form.get('rep_%d'|format(r.id), '') }}" data-precio="{{ r.precio }}" aria-label="Cantidad de {{ r.nombre }}" {% if not r.stock %}disabled{% endif %}></td></tr>{% endfor %}</table></div></fieldset>
+  <p style="font-size:1.1rem">Repuestos: <b id="total-rep">S/ 0.00</b> · Total cotización: <b id="total-cot">S/ 0.00</b></p>
+  <button class="btn">Enviar cotización al cliente</button></form>
+  {% else %}<p>En diagnóstico con {{ sv.tecnico.nombre_completo if sv.tecnico else 'nadie' }}.</p>{% endif %}
+{% elif sv.estado == E.ESPERA %}
+  <p>El cliente tiene la cotización de <b>{{ sv.total|soles }}</b>. Si responde por teléfono o en persona, registra su decisión:</p>
+  <div class="fila-btn"><form method="post" data-confirmar="Registrarás que el cliente aprobó {{ sv.total|soles }}." data-boton="Registrar aprobación">{{ csrf_input() }}<input type="hidden" name="accion" value="aprobar_tel"><button class="btn ok">El cliente aprobó</button></form>
+  <form method="post" data-confirmar="La orden se cancelará y los repuestos vuelven al stock." data-boton="Registrar rechazo">{{ csrf_input() }}<input type="hidden" name="accion" value="rechazar_tel"><button class="btn peligro">El cliente no aprobó</button></form></div>
+  {% if puede %}<form method="post" style="margin-top:1rem" data-validar>{{ csrf_input() }}<input type="hidden" name="accion" value="rehacer"><label class="campo"><span>¿El cliente pidió otra opción?</span><input name="motivo" placeholder="Ej.: prefiere repuesto genérico" required minlength="3"></label><button class="btn sec chico">Volver a diagnóstico</button></form>{% endif %}
+{% elif sv.estado == E.REPARACION %}
+  {% if puede %}<form method="post">{{ csrf_input() }}<input type="hidden" name="accion" value="terminar"><p>Antes de marcarlo como listo, completa el control de calidad:</p>
+  <label class="check"><input type="checkbox" name="pruebas" value="1" required> Pruebas funcionales realizadas (encendido, uso real por al menos 15 min)</label>
+  <label class="check"><input type="checkbox" name="limpieza" value="1" required> Limpieza y ensamblaje completo, sin piezas sueltas</label>
+  {{ campo('nota', 'Nota para el cliente', err, form, req=false, max=200) }}
+  {% if err.pruebas %}<p class="msg-error">{{ err.pruebas }}</p>{% endif %}<button class="btn">Marcar como listo para entrega</button></form>
+  {% else %}<p>En reparación con {{ sv.tecnico.nombre_completo }}.</p>{% endif %}
+{% elif sv.estado == E.LISTO %}
+  {% if sv.saldo > 0 %}<p>Falta cobrar <b>{{ sv.saldo|soles }}</b>{% if sv.en_verificacion %} ({{ sv.en_verificacion|soles }} informado por el cliente, pendiente de verificar){% endif %}. Registra el pago en la sección Pagos.</p>
+  {% else %}<p>Pago completo. Entrega el equipo y pide al cliente que firme el ticket.</p>{% endif %}
+  <form method="post" data-confirmar="Se registrará la entrega de {{ sv.equipo.descripcion }} a {{ sv.cliente.nombre_completo }}. Empieza la garantía de {{ sv.garantia_dias }} días." data-boton="Registrar entrega">{{ csrf_input() }}<input type="hidden" name="accion" value="entregar"><button class="btn ok" {% if sv.saldo > 0 %}disabled title="Primero registra el pago completo"{% endif %}>Entregar equipo</button></form>
+{% elif sv.estado == E.ENTREGADO %}<p>Entregado el {{ sv.fecha_entrega|dia }}. Garantía hasta el {{ fin_garantia(sv.fecha_entrega, sv.garantia_dias)|dia }}.</p>
+{% else %}<p>Orden cancelada. No hay acciones pendientes.</p>{% endif %}
+</section>
+
+{% set c = sv.cotizacion %}{% if c %}<section class="panel"><h2>Cotización</h2><p><b>Diagnóstico:</b> {{ c.diagnostico }}</p>
+<table><tr><td>Mano de obra</td><td class="num" style="text-align:right">{{ c.mano_obra|soles }}</td></tr>{% for d in c.detalle %}<tr><td>{{ d.cantidad }} × {{ d.repuesto.nombre }}</td><td class="num" style="text-align:right">{{ d.subtotal|soles }}</td></tr>{% endfor %}
+<tr><td><b>Total</b> ({{ c.estado|lower }})</td><td class="num" style="text-align:right"><b>{{ c.total|soles }}</b></td></tr></table></section>{% endif %}
+
+{% if sv.total %}<section class="panel"><h2>Pagos</h2><p>Total {{ sv.total|soles }} · Confirmado {{ sv.pagado|soles }} · Saldo <b>{{ sv.saldo|soles }}</b></p>
+{% for p in sv.pagos %}<p class="tenue" style="margin:.2rem 0">{{ p.fecha|fecha }} · {{ p.metodo }} {{ p.monto|soles }} · {{ p.estado }}{% if p.numero_operacion %} · op. {{ p.numero_operacion }}{% endif %}{% if p.estado == 'Verificando' and u.rol == 'Admin' %} · <a href="{{ url_for('admin.lista_pagos') }}">verificar</a>{% endif %}</p>{% endfor %}
+{% if sv.estado in (E.REPARACION, E.LISTO) and (sv.total - sv.pagado - sv.en_verificacion) > 0 %}<form method="post" data-validar style="margin-top:.8rem">{{ csrf_input() }}<input type="hidden" name="accion" value="pago"><div class="rejilla">
+<label class="campo{% if err.monto %} error{% endif %}"><span>Monto recibido</span><input name="monto" inputmode="decimal" required value="{{ form.get('monto') or '%.2f'|format(sv.total - sv.pagado - sv.en_verificacion) }}">{% if err.monto %}<span class="msg-error" data-servidor="1">{{ err.monto }}</span>{% endif %}</label>
+<label class="campo"><span>Método</span><select name="metodo">{% for m in metodos %}<option>{{ m }}</option>{% endfor %}</select></label>
+<label class="campo{% if err.operacion %} error{% endif %}" data-operacion><span>N.º de operación</span><input name="operacion" value="{{ form.get('operacion','') }}">{% if err.operacion %}<span class="msg-error" data-servidor="1">{{ err.operacion }}</span>{% endif %}</label></div>
+<button class="btn sec">Registrar pago recibido</button></form>{% endif %}</section>{% endif %}
+</div>
+
+<div>
+<section class="panel"><h2>Cliente</h2><p><a href="{{ url_for('taller.cliente', cid=sv.cliente.id) }}"><b>{{ sv.cliente.nombre_completo }}</b></a><br>{{ sv.cliente.telefono }}{% if sv.cliente.email %}<br>{{ sv.cliente.email }}{% endif %}<br><span class="tenue">{{ sv.cliente.direccion }}</span></p>
+<h3>Falla reportada</h3><p>{{ sv.falla }}</p>{% if sv.diagnostico_chatbot %}<p class="tenue"><b>Asistente:</b> {{ sv.diagnostico_chatbot }}</p>{% endif %}
+{% if sv.accesorios %}<p><b>Accesorios:</b> {{ sv.accesorios }}</p>{% endif %}{% if sv.observaciones %}<p><b>Recepción:</b> {{ sv.observaciones }}</p>{% endif %}
+{% if sv.acepta_reacondicionado %}<p class="tenue">Acepta que le ofrezcan un equipo reacondicionado.</p>{% endif %}</section>
+{% if E.es_activo(sv.estado) %}<section class="panel"><h2>Gestión</h2>
+{% if u.rol == 'Admin' %}<form method="post" class="fila-btn" style="align-items:end">{{ csrf_input() }}<input type="hidden" name="accion" value="asignar"><label class="campo" style="flex:1;margin:0"><span>Técnico</span><select name="tecnico_id">{% for t in tecnicos %}<option value="{{ t.id }}" {% if sv.tecnico_id == t.id %}selected{% endif %}>{{ t.nombre_completo }}</option>{% endfor %}</select></label><button class="btn sec chico">Asignar</button></form>{% else %}<p><b>Técnico:</b> {{ sv.tecnico.nombre_completo if sv.tecnico else 'Sin asignar' }}</p>{% endif %}
+<form method="post" class="fila-btn" style="align-items:end;margin-top:.8rem">{{ csrf_input() }}<input type="hidden" name="accion" value="prioridad"><label class="campo" style="flex:1;margin:0"><span>Prioridad</span><select name="prioridad">{% for p in prioridades %}<option {% if sv.prioridad == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label><button class="btn sec chico">Cambiar</button></form>
+{% if E.puede_pasar(sv.estado, E.CANCELADO) %}<form method="post" style="margin-top:1rem" data-validar data-confirmar="La orden {{ sv.codigo }} se cancelará. Si había repuestos reservados vuelven al stock." data-boton="Cancelar orden">{{ csrf_input() }}<input type="hidden" name="accion" value="cancelar"><label class="campo"><span>Motivo de cancelación</span><input name="motivo" required minlength="5"></label><button class="btn peligro chico">Cancelar orden</button></form>{% endif %}
+</section>{% endif %}
+<section class="panel"><h2>Historial</h2>{{ historial(sv) }}</section>
+</div></div>
+{% endblock %}

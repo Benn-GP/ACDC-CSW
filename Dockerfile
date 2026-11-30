@@ -7,4 +7,4 @@ RUN pip install --no-cache-dir -r requirements.txt gunicorn
 COPY . .
 EXPOSE 5000
 HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:5000/salud')"
-CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:5000", "run_web:app"]
+CMD ["gunicorn", "--preload", "-w", "2", "-b", "0.0.0.0:5000", "run_web:app"]

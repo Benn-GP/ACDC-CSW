@@ -1,0 +1,8 @@
+{% extends "app.html" %}{% from "_macros.html" import vacio with context %}
+{% block titulo %}Avisos{% endblock %}
+{% block main %}<h1>Avisos</h1>
+{% set destino = {'pago': url_for('admin.lista_pagos') if u.rol == 'Admin' else '#', 'stock': url_for('taller.repuestos', bajo=1), 'recibir': url_for('taller.ordenes', sin_tecnico=1, activos=1) if u.rol != 'Cliente' else '#', 'trabajo': url_for('taller.inicio') if u.rol != 'Cliente' else '#'} %}
+{% for a in lista %}<div class="nota {{ 'ok' if a.tipo == 'listo' else 'info' }}"><div><p><b>{{ a.titulo }}</b></p><p>{{ a.mensaje }}</p></div>
+<a class="btn chico" style="margin-left:auto" href="{{ url_for('cliente.orden', sid=a.servicio_id) if a.servicio_id else destino.get(a.tipo, '#') }}">Ver</a></div>
+{% else %}{{ vacio('Todo al día', 'No tienes avisos pendientes.') }}{% endfor %}
+{% endblock %}

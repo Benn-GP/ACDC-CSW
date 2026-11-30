@@ -1,0 +1,12 @@
+{% extends "app.html" %}{% from "_macros.html" import campo, csrf_input, vacio with context %}
+{% block titulo %}Clientes{% endblock %}
+{% block ayuda %}<ol><li>Busca por nombre, DNI, teléfono o correo.</li><li>«Registrar cliente» guarda solo los datos; para abrir una orden usa «Recepción en mostrador».</li><li>Pulsa un cliente para ver sus equipos y su historial.</li></ol>{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Clientes</h1><p class="tenue">{{ lista|length }} cliente{{ 's' if lista|length != 1 }}</p></div><button class="btn" type="button" data-abrir="nuevo-cliente">Registrar cliente</button></div>
+<form class="panel fila-btn" method="get" style="align-items:end"><label class="campo" style="flex:1;margin:0"><span>Buscar</span><input name="q" value="{{ q }}" placeholder="Nombre, DNI, teléfono o correo"></label><button class="btn sec">Buscar</button></form>
+<section class="panel">{% if lista %}<div class="tabla-env"><table><tr><th>Cliente</th><th>Documento</th><th>Teléfono</th><th>Dirección</th><th>Equipos</th><th>Cuenta web</th></tr>
+{% for c in lista %}<tr data-href="{{ url_for('taller.cliente', cid=c.id) }}"><td><a href="{{ url_for('taller.cliente', cid=c.id) }}"><b>{{ c.nombre_completo }}</b></a></td><td>{{ c.documento or '—' }}</td><td>{{ c.telefono }}</td><td>{{ c.direccion }}</td><td class="num">{{ c.equipos|length }}</td><td>{{ 'Sí' if c.usuario_id else 'No' }}</td></tr>{% endfor %}</table></div>
+{% else %}{{ vacio('Sin clientes con ese criterio', 'Registra uno nuevo o cambia la búsqueda.') }}{% endif %}</section>
+<dialog id="nuevo-cliente" {% if abrir %}data-abierto="1"{% endif %}><form method="post" data-validar>{{ csrf_input() }}<div class="cuerpo"><h3>Registrar cliente</h3>
+<div class="rejilla">{{ campo('nombres', 'Nombres', err, val, min=2) }}{{ campo('apellidos', 'Apellidos', err, val, min=2) }}</div><div class="rejilla">{{ campo('documento', 'DNI o RUC', err, val, req=false) }}{{ campo('telefono', 'Teléfono', err, val, 'tel') }}</div>{{ campo('direccion', 'Dirección', err, val, min=5) }}{{ campo('email', 'Correo', err, val, 'email', req=false) }}</div>
+<div class="acciones"><button class="btn sec" type="button" data-cerrar>Cancelar</button><button class="btn tinta">Guardar cliente</button></div></form></dialog>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% from "_macros.html" import estado with context %}
+<tr data-href="{{ url_for('taller.orden', sid=x.id) }}"><td><a class="codigo" href="{{ url_for('taller.orden', sid=x.id) }}">{{ x.codigo }}</a><br><small class="tenue">{{ x.fecha_solicitud|dia }}</small></td>
+<td>{{ x.cliente.nombre_completo }}<br><small class="tenue">{{ x.cliente.telefono }}</small></td><td>{{ x.equipo.descripcion }}<br><small class="tenue">{{ x.falla|truncate(48) }}</small></td>
+<td>{{ estado(x.estado) }}</td><td class="prioridad-{{ x.prioridad }}">{{ x.prioridad }}</td><td>{{ x.tecnico.nombres if x.tecnico else '—' }}</td><td class="num">{{ x.total|soles if x.total else '—' }}</td></tr>

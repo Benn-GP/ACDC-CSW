@@ -1,0 +1,22 @@
+{% extends "app.html" %}{% from "_macros.html" import campo, selector, csrf_input with context %}
+{% block titulo %}Recepción en mostrador{% endblock %}
+{% block ayuda %}<ol><li>Busca al cliente por DNI, nombre o teléfono. Si ya existe, pulsa «Usar este cliente».</li><li>Si es nuevo, completa sus datos: nombres, apellidos, teléfono y dirección son obligatorios.</li><li>Registra el equipo y la falla que cuenta el cliente.</li><li>Al guardar se genera el código y puedes imprimir el ticket de recepción.</li></ol>{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Recepción en mostrador</h1><p class="tenue">Para clientes que llegan al taller, tengan o no cuenta en la web.</p></div></div>
+<section class="panel"><h2>1. Cliente</h2>
+{% if elegido %}<div class="nota ok"><div><p><b>{{ elegido.nombre_completo }}</b> · {{ elegido.telefono }}{% if elegido.documento %} · DNI/RUC {{ elegido.documento }}{% endif %}</p><p class="tenue">{{ elegido.equipos|length }} equipo(s) registrados, {{ elegido.servicios|length }} orden(es) anteriores.</p></div><a class="btn sec chico" style="margin-left:auto" href="{{ url_for('taller.recepcion') }}">Cambiar cliente</a></div>
+{% else %}<form method="get" class="fila-btn" style="align-items:end"><label class="campo" style="flex:1;margin:0"><span>Buscar cliente existente</span><input name="q" value="{{ q }}" placeholder="DNI, nombre o teléfono" autofocus></label><button class="btn sec">Buscar</button></form>
+{% if q %}{% if encontrados %}<div class="tabla-env" style="margin-top:.8rem"><table>{% for c in encontrados %}<tr><td><b>{{ c.nombre_completo }}</b><br><small class="tenue">{{ c.documento or 'Sin documento' }} · {{ c.telefono }}</small></td><td style="text-align:right"><a class="btn chico" href="{{ url_for('taller.recepcion', cliente_id=c.id) }}">Usar este cliente</a></td></tr>{% endfor %}</table></div>
+{% else %}<p class="tenue" style="margin-top:.8rem">No encontramos «{{ q }}». Registra sus datos abajo.</p>{% endif %}{% endif %}{% endif %}
+</section>
+<form class="panel" method="post" data-validar>{{ csrf_input() }}{% if elegido %}<input type="hidden" name="cliente_id" value="{{ elegido.id }}">{% endif %}
+{% if not elegido %}<h2>Cliente nuevo</h2><div class="rejilla">{{ campo('nombres', 'Nombres', err, val, min=2, max=60) }}{{ campo('apellidos', 'Apellidos', err, val, min=2, max=60) }}{{ campo('documento', 'DNI o RUC', err, val, req=false, extra='inputmode="numeric" pattern="\\d{8}|\\d{11}" data-msg="DNI de 8 dígitos o RUC de 11."') }}{{ campo('telefono', 'Celular', err, val, 'tel', extra='pattern="\\+?[0-9 ]{7,15}"') }}</div>
+<div class="rejilla">{{ campo('direccion', 'Dirección', err, val, min=5, max=120) }}{{ campo('email', 'Correo', err, val, 'email', 'Si lo deja, recibirá avisos por correo.', req=false) }}</div>{% endif %}
+<h2>2. Equipo y falla</h2>
+{% if elegido and elegido.equipos %}<label class="campo"><span>¿Trae un equipo ya registrado?</span><select name="equipo_id" id="equipo-previo"><option value="">No, es otro equipo</option>{% for e in elegido.equipos %}<option value="{{ e.id }}">{{ e.descripcion }}</option>{% endfor %}</select></label>{% endif %}
+<div class="rejilla" id="equipo-nuevo">{{ selector('tipo', 'Tipo de equipo', tipos, err, val) }}{{ campo('marca', 'Marca', err, val, min=2, max=40) }}{{ campo('modelo', 'Modelo', err, val, req=false, max=40) }}{{ campo('numero_serie', 'N.º de serie', err, val, req=false, max=60) }}</div>
+<div class="rejilla">{{ selector('tipo_servicio', 'Tipo de servicio', servicios, err, val, vacio=none) }}{{ selector('prioridad', 'Prioridad', prioridades, err, val, vacio=none) }}</div>
+{{ campo('falla', 'Falla que reporta el cliente', err, val, 'textarea', min=10, max=500) }}
+{{ campo('accesorios', 'Accesorios que deja', err, val, req=false, max=200, extra='placeholder="Cargador, control remoto…"') }}
+<button class="btn tinta">Crear orden e imprimir ticket</button></form>
+<script>(function(){var s=document.getElementById('equipo-previo'),n=document.getElementById('equipo-nuevo');if(!s)return;var f=function(){var usa=!!s.value;n.style.display=usa?'none':'';n.querySelectorAll('input,select').forEach(function(i){if(i.name==='tipo'||i.name==='marca')i.required=!usa;});};s.onchange=f;f();})();</script>
+{% endblock %}

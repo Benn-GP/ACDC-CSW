@@ -1,0 +1,11 @@
+{% extends "app.html" %}
+{% block titulo %}Reportes{% endblock %}
+{% block main %}<div class="cabecera"><div><h1>Reportes</h1><p class="tenue">Ingresos confirmados, rendimiento del equipo y demanda por tipo de equipo.</p></div><a class="btn" href="{{ url_for('admin.exportar') }}">Descargar órdenes (CSV para Excel)</a></div>
+<div class="kpis"><div class="kpi ok"><b>{{ k.ingresos_total|soles }}</b><span>ingresos confirmados</span></div><div class="kpi ambar"><b>{{ k.por_cobrar|soles }}</b><span>por cobrar en equipos aprobados</span></div><div class="kpi"><b>{{ k.total_servicios }}</b><span>órdenes registradas</span></div><div class="kpi"><b>{{ k.clientes }}</b><span>clientes</span></div><div class="kpi"><b>{{ k.satisfaccion or '—' }}</b><span>satisfacción promedio / 5</span></div></div>
+<section class="panel"><h2>Ingresos de los últimos 12 meses</h2>{% set maxv = (meses|map(attribute=1)|max) or 1 %}
+<svg class="grafico" viewBox="0 0 960 230" role="img" aria-label="Ingresos mensuales">{% for etq, v in meses %}{% set h = (v / maxv * 160)|round %}{% set xpos = 20 + loop.index0 * 78 %}
+<rect x="{{ xpos }}" y="{{ 190 - h }}" width="50" height="{{ h if h > 1 else 2 }}" rx="4" fill="{{ '#F2A900' if loop.last else '#2B4F86' }}"><title>{{ etq }}: {{ v|soles }}</title></rect><text x="{{ xpos + 25 }}" y="210" text-anchor="middle">{{ etq }}</text>{% if v %}<text x="{{ xpos + 25 }}" y="{{ 182 - h }}" text-anchor="middle" style="fill:#13294B;font-weight:600">{{ '%.0f'|format(v) }}</text>{% endif %}{% endfor %}
+<line x1="10" y1="190" x2="950" y2="190" stroke="#D5DDE8"/></svg></section>
+<div class="dos"><section class="panel"><h2>Rendimiento por técnico</h2><div class="tabla-env"><table><tr><th>Técnico</th><th>En curso</th><th>Entregados</th><th>Cobrado</th><th>Satisfacción</th></tr>{% for t in tecnicos %}<tr><td>{{ t.tecnico }}</td><td class="num">{{ t.activos }}</td><td class="num">{{ t.entregados }}</td><td class="num">{{ t.facturado|soles }}</td><td>{{ t.satisfaccion or '—' }}</td></tr>{% endfor %}</table></div></section>
+<section class="panel"><h2>Equipos más atendidos</h2>{% set tot = (tipos|map(attribute=1)|max) or 1 %}<div class="barras-h">{% for t, n in tipos %}<div><span>{{ t }}</span><i style="width: {{ (n / tot * 100)|round }}%"></i><b class="num">{{ n }}</b></div>{% endfor %}</div></section></div>
+{% endblock %}
