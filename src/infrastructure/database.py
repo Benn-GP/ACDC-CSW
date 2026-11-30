@@ -23,8 +23,9 @@ def url_base_datos() -> str:
 
 def crear_motor(url: str | None = None) -> Engine:
     url = url or url_base_datos()
+    es_sqlite = url.startswith("sqlite")
     opciones: dict = {}
-    if url.startswith("sqlite"):
+    if es_sqlite:
         opciones["connect_args"] = {"check_same_thread": False}
         if ":memory:" in url:
             opciones["poolclass"] = StaticPool  # misma BD en memoria para todos los hilos de prueba
@@ -34,7 +35,7 @@ def crear_motor(url: str | None = None) -> Engine:
             if carpeta:
                 os.makedirs(carpeta, exist_ok=True)
     motor = create_engine(url, future=True, **opciones)
-    if url.startswith("sqlite"):
+    if es_sqlite:
 
         @event.listens_for(motor, "connect")
         def _activar_fk(conexion, _):  # pragma: no cover - detalle del driver
