@@ -87,13 +87,15 @@ def cliente_de_usuario(s: Session, usuario: Usuario) -> Cliente:
     return c
 
 
+def _mismo_equipo(e: Equipo, v: dict) -> bool:
+    """Es el mismo equipo si coinciden tipo, marca, modelo y número de serie (sin importar mayúsculas)."""
+    return (e.tipo, e.marca.lower(), e.modelo.lower(), e.numero_serie) == (v["tipo"], v["marca"].lower(), v["modelo"].lower(), v["numero_serie"])
+
+
 def registrar_equipo(s: Session, cliente_id: int, datos: dict) -> Equipo:
     c = obtener(s, Cliente, cliente_id, "Cliente no encontrado.")
     v = validar(datos, REGLAS_EQUIPO)
-    existente = next(
-        (e for e in c.equipos if (e.tipo, e.marca.lower(), e.modelo.lower(), e.numero_serie) == (v["tipo"], v["marca"].lower(), v["modelo"].lower(), v["numero_serie"])),
-        None,
-    )
+    existente = next((e for e in c.equipos if _mismo_equipo(e, v)), None)
     if existente:
         return existente
     e = Equipo(tipo=v["tipo"], marca=v["marca"], modelo=v["modelo"], numero_serie=v["numero_serie"])
