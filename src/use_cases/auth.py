@@ -11,6 +11,9 @@ from src.infrastructure.seguridad import cifrar, verificar
 
 from ._comun import exigir_rol, obtener, registrar_bitacora
 
+# Al crear su propia cuenta el correo es obligatorio (en el registro en mostrador es opcional).
+REGLAS_CUENTA = {**REGLAS_CLIENTE, "email": Campo("Correo", tipo="email", maximo=120)}
+
 
 def buscar_por_email(s: Session, email: str) -> Usuario | None:
     return s.scalar(select(Usuario).where(func.lower(Usuario.email) == (email or "").strip().lower()))
@@ -33,11 +36,10 @@ def iniciar_sesion(s: Session, email: str, clave: str) -> Usuario:
 def registrar_cuenta(s: Session, datos: dict) -> Usuario:
     """Un cliente crea su propia cuenta desde la web. Si el taller ya lo tenía registrado (mismo DNI o correo),
     se vincula la cuenta a ese cliente para que vea sus órdenes anteriores."""
-    reglas = dict(REGLAS_CLIENTE)
-    reglas["email"] = Campo("Correo", tipo="email", maximo=120)
+
     errores = {}
     try:
-        v = validar(datos, reglas)
+        v = validar(datos, REGLAS_CUENTA)
     except ValidacionError as e:
         errores, v = dict(e.errores), {}
     error_clave = clave_segura(datos.get("clave", ""))
