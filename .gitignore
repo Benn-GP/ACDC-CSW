@@ -1,24 +1,12 @@
-# Entorno virtual
+__pycache__/
+*.pyc
 .venv/
 venv/
-
-# Archivos de Python
-__pycache__/
-*.py[cod]
-
-# Cachés y reportes de pruebas
+data/
+*.db
+.coverage
+htmlcov/
 .pytest_cache/
 .ruff_cache/
-.coverage
-
-# Configuración del editor
-.vscode/
-
-# Variables de entorno
+reporte-pruebas.xml
 .env
-
-# Bases de datos SQLite locales
-*.db
-*.sqlite3
-datos_locales/
-data/
